@@ -20,7 +20,7 @@ import re
 import sys
 from pathlib import Path
 
-SITE_CSS_V = 21
+SITE_CSS_V = 22
 PAGES_CSS_V = 16
 
 ROOT = Path(__file__).resolve().parent
