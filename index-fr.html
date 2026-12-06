@@ -34,7 +34,7 @@
 <link rel="preload" as="image" href="student-portrait-sm.jpg" media="(max-width: 899px)" />
 <link rel="preload" as="image" href="student-portrait-lg.jpg" media="(min-width: 900px)" />
 <link rel="stylesheet" href="site.css?v=22" />
-<link rel="stylesheet" href="home-extras.css?v=2" />
+<link rel="stylesheet" href="home-extras.css?v=3" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -300,9 +300,12 @@
         <h2 id="campusTitle">Un espace lumineux et chaleureux pour grandir</h2>
         <p>Notre campus de Grand-Bassam est conçu pour que les enfants puissent explorer en toute sécurité, de la piscine utilisée pour nos activités de natation aux salles de classe lumineuses et colorées, pensées pour l'apprentissage pratique.</p>
       </div>
-      <figure class="campus-figure">
-        <picture><source type="image/avif" srcset="campus-classroom-sm.avif 700w, campus-classroom-lg.avif 810w" sizes="(max-width: 860px) 100vw, 45vw" /><source type="image/webp" srcset="campus-classroom-sm.webp 700w, campus-classroom-lg.webp 810w" sizes="(max-width: 860px) 100vw, 45vw" /><img src="campus-classroom-sm.jpg" srcset="campus-classroom-sm.jpg 700w, campus-classroom-lg.jpg 810w" sizes="(max-width: 860px) 100vw, 45vw" alt="Une élève de BrightSteps lit à son bureau dans une salle de classe lumineuse du campus de Grand-Bassam" width="810" height="1007" loading="lazy" decoding="async" /></picture>
-      </figure>
+      <div class="campus-collage" data-collage>
+        <figure class="collage-item collage-a" data-speed="-0.04"><picture><source type="image/avif" srcset="campus-classroom-sm.avif 700w, campus-classroom-lg.avif 810w" sizes="(max-width: 860px) 60vw, 26vw" /><source type="image/webp" srcset="campus-classroom-sm.webp 700w, campus-classroom-lg.webp 810w" sizes="(max-width: 860px) 60vw, 26vw" /><img src="campus-classroom-sm.jpg" srcset="campus-classroom-sm.jpg 700w, campus-classroom-lg.jpg 810w" sizes="(max-width: 860px) 60vw, 26vw" alt="Une élève de BrightSteps lit à son bureau dans une salle de classe lumineuse du campus de Grand-Bassam" width="810" height="1007" loading="lazy" decoding="async" /></picture></figure>
+        <figure class="collage-item collage-b" data-speed="0.08"><picture><source type="image/avif" srcset="first-day-friends-sm.avif 560w, first-day-friends-lg.avif 809w" sizes="(max-width: 860px) 60vw, 26vw" /><source type="image/webp" srcset="first-day-friends-sm.webp 560w, first-day-friends-lg.webp 809w" sizes="(max-width: 860px) 60vw, 26vw" /><img src="first-day-friends-sm.jpg" srcset="first-day-friends-sm.jpg 560w, first-day-friends-lg.jpg 809w" sizes="(max-width: 860px) 60vw, 26vw" alt="Trois élèves de BrightSteps sourient ensemble dans leur polo de l'école" width="809" height="505" loading="lazy" decoding="async" /></picture></figure>
+        <figure class="collage-item collage-c" data-speed="0.14"><picture><source type="image/avif" srcset="circle-time-sm.avif 560w, circle-time-lg.avif 1080w" sizes="(max-width: 860px) 60vw, 26vw" /><source type="image/webp" srcset="circle-time-sm.webp 560w, circle-time-lg.webp 1080w" sizes="(max-width: 860px) 60vw, 26vw" /><img src="circle-time-sm.jpg" srcset="circle-time-sm.jpg 560w, circle-time-lg.jpg 1080w" sizes="(max-width: 860px) 60vw, 26vw" alt="Une enseignante fait la lecture aux élèves pendant le regroupement" width="1080" height="675" loading="lazy" decoding="async" /></picture></figure>
+        <figure class="collage-item collage-d" data-speed="-0.10"><picture><source type="image/avif" srcset="school-rabbit-sm.avif 1000w, school-rabbit-lg.avif 1800w" sizes="(max-width: 860px) 60vw, 26vw" /><source type="image/webp" srcset="school-rabbit-sm.webp 1000w, school-rabbit-lg.webp 1800w" sizes="(max-width: 860px) 60vw, 26vw" /><img src="school-rabbit-sm.jpg" srcset="school-rabbit-sm.jpg 1000w, school-rabbit-lg.jpg 1800w" sizes="(max-width: 860px) 60vw, 26vw" alt="Le lapin de l'école" width="1800" height="1350" loading="lazy" decoding="async" /></picture></figure>
+      </div>
     </div>
   </section>
 
@@ -398,6 +401,7 @@
   <span class="whatsapp-bubble-label">Discutez avec nous</span>
 </a>
 <script src="script.js?v=5"></script>
+<script src="home-extras.js?v=1"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

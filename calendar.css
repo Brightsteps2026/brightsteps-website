@@ -47,3 +47,40 @@
 .cal-downloads .btn-outline{border-color:rgba(92,18,32,.35);color:var(--cal-maroon);background:transparent}
 .cal-downloads .btn-outline:hover{border-color:var(--cal-maroon)}
 @media (max-width:640px){.cal-downloads .btn{width:100%}}
+
+/* Coming up: next four dates, matching the calendar colours */
+.cal-upcoming{--cal-maroon:#5C1220;--cal-deep:#3A0A14;--cal-ink:#1B1B2F;--cal-soft:#4A4A5C;--cal-gold:#E9B872;
+  --cal-school:#F4ECEA;--cal-break:#DCEBE1;--cal-holiday:#F7E2BC;--cal-pd:#E4E1F0;margin:0 0 clamp(48px,6vw,80px)}
+.cal-upcoming .kicker{margin-bottom:10px}
+.cal-upcoming h2{font-size:var(--step-3);margin:0 0 clamp(22px,3vw,32px)}
+.up-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.up-card{display:flex;flex-direction:column;gap:18px;padding:22px 22px 24px;background:#fff;border:1px solid rgba(92,18,32,.10);border-radius:18px;
+  box-shadow:0 1px 2px rgba(27,27,47,.04),0 8px 24px rgba(92,18,32,.05);transition:transform .25s ease,box-shadow .25s ease}
+.up-card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(27,27,47,.05),0 14px 32px rgba(92,18,32,.10)}
+.up-date{display:flex;flex-direction:column;padding-bottom:16px;border-bottom:1px solid rgba(92,18,32,.14)}
+.up-mon{font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cal-maroon)}
+.up-day{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,1.8rem + 1.6vw,3.2rem);line-height:1.05;letter-spacing:-.02em;color:var(--cal-ink);font-variant-numeric:lining-nums}
+.up-sub{font-size:.88rem;color:var(--cal-soft);margin-top:2px}
+.up-sub:first-letter{text-transform:uppercase}
+.up-tag{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;color:var(--cal-soft);margin-bottom:8px}
+.up-dot{width:10px;height:10px;border-radius:50%;background:var(--cal-school);box-shadow:inset 0 0 0 1px rgba(92,18,32,.15)}
+.up-key .up-dot{background:var(--cal-maroon);box-shadow:none}
+.up-break .up-dot{background:#9CC5AA;box-shadow:none}
+.up-holiday .up-dot{background:#E9B872;box-shadow:none}
+.up-pd .up-dot{background:#B7B0D6;box-shadow:none}
+.up-body h3{font-family:var(--serif);font-weight:500;font-size:1.25rem;line-height:1.25;margin:0;color:var(--cal-ink)}
+/* The very next date is featured in deep burgundy */
+.up-next{background:var(--cal-deep);border-color:var(--cal-deep)}
+.up-next .up-date{border-color:rgba(233,184,114,.35)}
+.up-next .up-mon,.up-next .up-tag{color:var(--cal-gold)}
+.up-next .up-day,.up-next h3{color:#fff}
+.up-next .up-sub{color:rgba(255,255,255,.72)}
+.up-next .up-dot{box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+@media (max-width:1000px){.up-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){
+  .up-list{gap:10px}
+  .up-card{padding:16px 16px 18px;gap:12px;border-radius:16px}
+  .up-date{padding-bottom:12px}
+  .up-body h3{font-size:1.05rem}
+  .up-tag{font-size:.72rem}
+}

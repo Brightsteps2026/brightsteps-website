@@ -33,7 +33,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="site.css?v=22" />
 <link rel="stylesheet" href="pages.css?v=16" />
-<link rel="stylesheet" href="calendar.css?v=1" />
+<link rel="stylesheet" href="calendar.css?v=2" />
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu principal</a>
@@ -103,9 +103,10 @@
 </section>
 
 <section class="section container reveal">
-  <div class="cal-dates-block" id="calDatesBlock" data-lang="fr">
-    <h2>Dates à venir</h2>
-    <ul id="calDatesList"></ul>
+  <div class="cal-upcoming" id="calUpcoming" data-lang="fr">
+    <p class="kicker">À venir</p>
+    <h2>Les prochaines dates à BrightSteps</h2>
+    <ul class="up-list"></ul>
   </div>
 
   <div class="cal-wrap" id="academicCalendar">
@@ -167,6 +168,7 @@
   <span class="whatsapp-bubble-label">Discutez avec nous</span>
 </a>
 <script src="script.js?v=5"></script>
+<script src="calendar.js?v=1"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
