@@ -1464,3 +1464,5 @@ h2 { text-wrap: balance; }
 .tuition-card-header { background: var(--maroon) !important; }
 .next-year-inline { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: -0.4em 0 0; color: var(--ink); font-size: 1rem; }
 .next-year-inline > span:first-child { background: var(--maroon); color: var(--porcelain); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; }
+.steps-visit-note { margin: 22px 0 0; color: var(--ink-soft); }
+.steps-visit-note .text-link { color: var(--maroon); margin-left: 4px; }
