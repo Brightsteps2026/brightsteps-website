@@ -1,0 +1,49 @@
+/* Academic calendar, built from calendar_build data (December 2026) */
+.cal-wrap{
+  --cal-maroon:#5C1220; --cal-deep:#3A0A14; --cal-ink:#1B1B2F; --cal-soft:#4A4A5C; --cal-gold:#C8963E;
+  --cal-school:#F4ECEA; --cal-break:#DCEBE1; --cal-holiday:#F7E2BC; --cal-pd:#E4E1F0; --cal-line:rgba(27,27,47,.12);
+}
+.cal-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;margin:0 0 clamp(28px,4vw,44px)}
+.cal-legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:.95rem;color:var(--cal-soft)}
+.cal-legend li{display:flex;align-items:center;gap:8px}
+.cal-swatch{width:16px;height:16px;border-radius:5px;display:inline-block;flex:none}
+.cal-swatch.cal-school{box-shadow:inset 0 0 0 1px rgba(92,18,32,.12)}
+.cal-months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.cal-month{background:#fff;border:1px solid rgba(92,18,32,.10);border-radius:18px;padding:20px 18px 18px;box-shadow:0 1px 2px rgba(27,27,47,.04),0 8px 24px rgba(92,18,32,.05)}
+.cal-month h3{font-family:var(--serif);font-weight:500;font-size:1.25rem;color:var(--cal-maroon);margin:0 0 14px;letter-spacing:-.005em}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal-wd{font-size:.72rem;font-weight:600;letter-spacing:.06em;color:var(--cal-soft);padding-bottom:4px}
+.cal-day{font-size:.85rem;line-height:1;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border-radius:8px;color:var(--cal-ink);font-variant-numeric:tabular-nums}
+
+.cal-school{background:var(--cal-school)}
+.cal-break{background:var(--cal-break)}
+.cal-holiday{background:var(--cal-holiday)}
+.cal-pd{background:var(--cal-pd)}
+.cal-key{background:var(--cal-maroon);color:#fff!important;font-weight:600}
+.cal-weekend{color:rgba(27,27,47,.38)}
+.cal-off{color:rgba(27,27,47,.55)}
+
+.cal-keydates{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,72px);align-items:start}
+.cal-keydates h2{margin:0 0 12px;font-size:var(--step-3)}
+.cal-keydates p{color:var(--cal-soft);margin:0}
+.kd-list{list-style:none;margin:0;padding:0;columns:2;column-gap:40px}
+.kd-list li{break-inside:avoid;display:grid;grid-template-columns:12px 7.5em 1fr;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--cal-line)}
+.kd-dot{width:10px;height:10px;border-radius:50%;display:inline-block;transform:translateY(-1px)}
+.kd-date{font-weight:600;color:var(--cal-ink);font-variant-numeric:tabular-nums}
+.kd-name{color:var(--cal-soft)}
+.cal-downloads{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(36px,4vw,52px)}
+@media (max-width:1100px){.cal-months{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.cal-months{grid-template-columns:repeat(2,minmax(0,1fr))}.cal-keydates{grid-template-columns:1fr}}
+@media (max-width:640px){
+ .cal-months{gap:10px}
+ .cal-month{padding:14px 10px 12px;border-radius:14px}
+ .cal-month h3{font-size:1.02rem;margin-bottom:10px}
+ .cal-grid{gap:2px}
+ .cal-wd{font-size:.62rem}
+ .cal-day{font-size:.72rem;border-radius:6px}
+ .kd-list{columns:1}
+ .kd-list li{grid-template-columns:12px 7.8em 1fr;gap:10px}
+}
+.cal-downloads .btn-outline{border-color:rgba(92,18,32,.35);color:var(--cal-maroon);background:transparent}
+.cal-downloads .btn-outline:hover{border-color:var(--cal-maroon)}
+@media (max-width:640px){.cal-downloads .btn{width:100%}}
