@@ -1,0 +1,79 @@
+/* =========================================================
+   Homepage additions (December 2026):
+   quick links, values, student life, community
+   Loaded on index.html and index-fr.html only.
+   ========================================================= */
+
+/* Quick links */
+.quicklinks { background: var(--porcelain); border-bottom: 1px solid var(--line); }
+.quicklinks-list { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.quicklinks-list li { border-right: 1px solid var(--line); }
+.quicklinks-list li:last-child { border-right: none; }
+.quicklinks-list a {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
+  padding: 26px 22px; min-height: 100%; color: var(--ink); text-decoration: none;
+  font-weight: 600; font-size: var(--step-0); line-height: 1.25;
+  transition: background-color .2s ease;
+}
+.quicklinks-list a:hover { background: var(--stone); }
+.quicklinks-list a:focus-visible { outline: 2px solid var(--maroon); outline-offset: -2px; }
+.quicklinks-list svg { width: 28px; height: 28px; stroke: var(--maroon); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.quicklinks-list .ql-label { display: block; }
+.quicklinks-list .ql-label::after { content: '\2192'; display: inline-block; margin-left: 8px; color: var(--maroon); transition: transform .2s ease; }
+.quicklinks-list a:hover .ql-label::after { transform: translateX(3px); }
+
+@media (max-width: 1100px) {
+  .quicklinks-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .quicklinks-list li { border-bottom: 1px solid var(--line); }
+  .quicklinks-list li:nth-child(3n) { border-right: none; }
+  .quicklinks-list li:nth-last-child(-n+3) { border-bottom: none; }
+}
+@media (max-width: 640px) {
+  .quicklinks-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quicklinks-list li, .quicklinks-list li:nth-child(3n) { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .quicklinks-list li:nth-child(2n) { border-right: none; }
+  .quicklinks-list li:nth-last-child(-n+3) { border-bottom: 1px solid var(--line); }
+  .quicklinks-list li:nth-last-child(-n+2) { border-bottom: none; }
+  .quicklinks-list a { padding: 20px 16px; gap: 10px; font-size: 0.98rem; }
+  .quicklinks-list svg { width: 24px; height: 24px; }
+  .quicklinks-list .ql-label::after { display: none; }
+}
+
+/* Shared head for the new sections */
+.home-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; margin-bottom: clamp(40px, 5vw, 64px); }
+.home-head h2 { margin: 0; max-width: 16ch; }
+.home-head p { margin: 0; max-width: 40ch; color: var(--ink-soft); }
+
+/* Values */
+.values-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+.values-list li { padding: 28px 28px 0 0; }
+.values-list .value-num { display: block; font-family: var(--serif); font-size: var(--step-1); color: var(--maroon); margin-bottom: 14px; }
+.values-list h3 { font-size: var(--step-2); margin: 0 0 10px; }
+.values-list p { margin: 0; color: var(--ink-soft); max-width: 26ch; }
+@media (max-width: 860px) {
+  .values-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .values-list li { padding: 24px 20px 24px 0; border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 480px) {
+  .values-list { grid-template-columns: 1fr; }
+  .values-list li { padding: 22px 0; }
+}
+
+/* Photo cards: student life and community */
+.home-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(20px, 3vw, 36px); }
+.home-cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.home-cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home-card picture, .home-card img { display: block; width: 100%; }
+.home-card img { aspect-ratio: 4 / 3; object-fit: cover; }
+.home-card h3 { font-size: var(--step-1); font-weight: 500; margin: 18px 0 8px; line-height: 1.3; }
+.home-card p { margin: 0; color: var(--ink-soft); }
+.home-more { margin: clamp(36px, 4vw, 56px) 0 0; }
+@media (max-width: 1000px) {
+  .home-cards-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .home-cards-3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .home-cards-4 { grid-template-columns: 1fr; }
+}
