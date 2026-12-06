@@ -106,3 +106,7 @@
 @media (prefers-reduced-motion:reduce){
   .collage-item,.campus-collage:not(.is-in) .collage-item{opacity:1;transition:none;transform:rotate(var(--r))}
 }
+
+/* Rounded photos on the homepage */
+.approach-photo img { border-radius: 18px; }
+.home-card img { border-radius: 14px; }

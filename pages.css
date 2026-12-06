@@ -1408,3 +1408,57 @@ h2 { text-wrap: balance; }
 .apply-docs li { margin-bottom: 6px; }
 .apply-docs p, .apply-help { margin: 0; color: var(--ink-soft); }
 @media (max-width: 640px) { .apply-docs ul { columns: 1; } }
+
+/* ---------- Dec 2026: Admissions fees, white tables, policies ---------- */
+.tuition-table th { background: var(--porcelain); color: var(--maroon); font-weight: 600; border-bottom: 1.5px solid rgba(92, 18, 32, 0.25); }
+.tuition-table tbody tr:hover { background: rgba(92, 18, 32, 0.035); }
+.tuition-table tbody tr td, .tuition-table tbody th { border-bottom: 1px solid var(--line); }
+.tuition-table .tuition-division { background: var(--porcelain); color: var(--maroon); }
+.tuition-table td:not(.grade) { color: var(--ink); font-variant-numeric: tabular-nums; }
+.tuition-card { border: 1px solid rgba(92, 18, 32, 0.14); }
+
+.fee-callouts { list-style: none; margin: 0 0 clamp(44px, 6vw, 64px); padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid rgba(92, 18, 32, 0.14); }
+.fee-callout { display: flex; flex-direction: column; gap: 6px; padding: 26px 24px; border-right: 1px solid rgba(92, 18, 32, 0.14); }
+.fee-callout:last-child { border-right: 0; background: var(--maroon); color: var(--porcelain); }
+.fee-callout-label { font-family: var(--sans); font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em; color: var(--maroon); }
+.fee-callout-amount { font-family: var(--serif); font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem); line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; }
+.fee-callout-amount small { font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.04em; color: var(--ink-soft); }
+.fee-callout-note { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.4; }
+.fee-callout:last-child .fee-callout-label { color: #E9B872; }
+.fee-callout:last-child .fee-callout-amount, .fee-callout:last-child .fee-callout-amount small { color: var(--porcelain); }
+.fee-callout:last-child .fee-callout-note { color: rgba(255, 255, 255, 0.78); }
+@media (max-width: 700px) {
+  .fee-callouts { grid-template-columns: 1fr; }
+  .fee-callout { border-right: 0; border-bottom: 1px solid rgba(92, 18, 32, 0.14); padding: 20px; }
+  .fee-callout:last-child { border-bottom: 0; }
+}
+
+.fee-policies { margin-top: clamp(48px, 7vw, 80px); padding-top: clamp(40px, 5vw, 56px); border-top: 1px solid var(--line); }
+.fee-policies h2 { font-size: var(--step-3); margin: 0 0 10px; }
+.fee-policies-intro { color: var(--ink-soft); margin: 0 0 clamp(28px, 4vw, 40px); max-width: 56ch; }
+.policy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.policy-group { background: var(--porcelain); border: 1px solid rgba(92, 18, 32, 0.14); border-top: 3px solid var(--maroon); padding: 24px 24px 22px; }
+.policy-num { display: block; font-family: var(--serif); font-style: italic; color: #B8862F; font-size: 1rem; margin-bottom: 6px; }
+.policy-group h3 { font-size: 1.3rem; margin: 0 0 14px; }
+.policy-group ul { list-style: none; margin: 0; padding: 0; }
+.policy-group li { position: relative; padding: 0 0 10px 18px; color: var(--ink); line-height: 1.5; font-size: 0.97rem; }
+.policy-group li:last-child { padding-bottom: 0; }
+.policy-group li::before { content: ''; position: absolute; left: 2px; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--maroon); }
+.policy-group strong { color: var(--maroon); font-weight: 600; }
+.fee-policies-note { margin: 28px 0 8px; padding: 16px 20px; border-left: 3px solid #E9B872; background: var(--porcelain); border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--ink); font-size: 0.95rem; }
+.fee-policies-contact { color: var(--ink-soft); font-size: 0.95rem; margin: 14px 0 0; }
+.fee-policies-contact a { color: var(--maroon); }
+@media (max-width: 760px) { .policy-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Dec 2026: photos get soft rounded corners; cards and titles stay square ---------- */
+.photo-card { padding: 10px 10px 0; }
+.photo-card > picture { border-radius: 14px; overflow: hidden; }
+.hero-photo picture, .hero-photo img { border-radius: 18px; overflow: hidden; }
+.hero-photo picture { display: block; }
+.life-card-photo { margin: 10px 10px 0; border-radius: 14px; }
+.life-gallery picture { border-radius: 12px; }
+.uniform-item picture { inset: 8px; border-radius: 12px; overflow: hidden; }
+.menu-board-link picture, .menu-board-link img { border-radius: 16px; }
+.director-avatar, .director-avatar img { border-radius: 50%; }
+.tuition-table tbody th.tuition-division, .tuition-table tbody tr:hover th.tuition-division { background: var(--porcelain) !important; color: var(--maroon); border-right: 1px solid var(--line); }
+.tuition-card-header { background: var(--maroon) !important; }
