@@ -1462,3 +1462,5 @@ h2 { text-wrap: balance; }
 .director-avatar, .director-avatar img { border-radius: 50%; }
 .tuition-table tbody th.tuition-division, .tuition-table tbody tr:hover th.tuition-division { background: var(--porcelain) !important; color: var(--maroon); border-right: 1px solid var(--line); }
 .tuition-card-header { background: var(--maroon) !important; }
+.next-year-inline { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: -0.4em 0 0; color: var(--ink); font-size: 1rem; }
+.next-year-inline > span:first-child { background: var(--maroon); color: var(--porcelain); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; }
