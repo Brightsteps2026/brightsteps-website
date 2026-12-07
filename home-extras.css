@@ -150,3 +150,31 @@
 @media (prefers-reduced-motion: reduce) {
   .campus-collage .collage-item { animation: none !important; }
 }
+
+/* Collage, five photos (Dec 2026) */
+.campus-collage { height: clamp(520px, 52vw, 720px); }
+.collage-a { left: 0; top: 2%; width: 42%; height: 58%; --r: -2.5deg; z-index: 2; }
+.collage-b { left: auto; right: 0; top: 0; bottom: auto; width: 50%; height: 30%; --r: 3deg; z-index: 3; }
+.collage-e { right: 6%; top: 34%; width: 38%; height: 38%; --r: -1.5deg; z-index: 4; }
+.collage-d { left: 8%; right: auto; top: auto; bottom: 0; width: 34%; height: 38%; --r: 3.5deg; z-index: 5; }
+.collage-c { left: auto; right: 0; top: auto; bottom: 2%; width: 46%; height: 26%; --r: -3deg; z-index: 6; }
+.collage-a img { object-position: 60% 35%; }
+.collage-d img { object-position: 50% 30%; }
+.collage-e img { object-position: 55% 30%; }
+.campus-collage.is-in .collage-e { transition-delay: .48s; }
+.campus-collage.is-live .collage-e { animation: collage-float 7.5s ease-in-out -2.2s infinite; }
+@media (max-width: 860px) {
+  .campus-collage { height: clamp(440px, 125vw, 600px); }
+  .collage-a { left: 0; width: 48%; height: 54%; }
+  .collage-b { width: 54%; height: 26%; top: 2%; }
+  .collage-e { width: 44%; height: 34%; top: 31%; right: 2%; }
+  .collage-d { width: 40%; height: 34%; left: 4%; }
+  .collage-c { width: 52%; height: 24%; }
+}
+@media (min-width: 861px) {
+  .collage-a { width: 50%; height: 60%; }
+  .collage-b { width: 54%; height: 32%; }
+  .collage-e { width: 46%; height: 36%; top: 33%; right: 2%; }
+  .collage-d { width: 40%; height: 40%; left: 4%; }
+  .collage-c { width: 54%; height: 28%; bottom: 3%; }
+}
