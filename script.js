@@ -778,7 +778,7 @@ const UNIFORM_CATALOG = {
   polo: {
     price: 10000,
     label: isFrench ? 'Polo scolaire' : 'School Polo Shirt',
-    colors: isFrench ? ['Blanc', 'Bleu ciel', 'Rouge', 'Jaune moutarde'] : ['White', 'Sky blue', 'Red', 'Mustard yellow'],
+    colors: isFrench ? ['Blanc', 'Bordeaux', 'Bleu marine', 'Jaune moutarde'] : ['White', 'Maroon', 'Navy blue', 'Mustard yellow'],
   },
   jersey: {
     price: 12000,
