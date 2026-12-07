@@ -338,7 +338,7 @@ h3 { font-size: var(--step-2); letter-spacing: -0.01em; line-height: 1.15; }
   display: grid; grid-template-columns: 5.5ch 1fr; gap: 20px; align-items: baseline;
   padding: 22px 0; border-bottom: 1px solid var(--line);
 }
-.facts strong { font-family: var(--serif); font-weight: 400; font-size: var(--step-3); line-height: 1; letter-spacing: -0.03em; color: var(--maroon); }
+.facts strong { font-variant-numeric: tabular-nums; font-family: var(--serif); font-weight: 400; font-size: var(--step-3); line-height: 1; letter-spacing: -0.03em; color: var(--maroon); }
 .facts span { color: var(--ink-soft); line-height: 1.35; }
 
 @media (max-width: 860px) {
