@@ -760,3 +760,262 @@ videoPosterBtn?.addEventListener('click', () => {
   wrap.innerHTML = '';
   wrap.appendChild(iframe);
 });
+
+/* ---------- Uniform order form ---------- */
+// Orders go to the same Formspree inbox as the contact form, with a clear subject line.
+const UNIFORM_ORDER_ENDPOINT = CONTACT_FORM_ENDPOINT;
+
+const orderForm = document.getElementById('uniformOrderForm');
+const orderItemsEl = document.getElementById('orderItems');
+const addOrderItemBtn = document.getElementById('addOrderItem');
+const orderTotalEl = document.getElementById('orderTotal');
+const orderStatusEl = document.getElementById('orderFormStatus');
+const orderSubmitBtn = document.getElementById('orderSubmitBtn');
+let orderSubmitting = false;
+let orderItemCount = 0;
+
+const UNIFORM_CATALOG = {
+  polo: {
+    price: 10000,
+    label: isFrench ? 'Polo scolaire' : 'School Polo Shirt',
+    colors: isFrench ? ['Blanc', 'Bleu ciel', 'Rouge', 'Jaune moutarde'] : ['White', 'Sky blue', 'Red', 'Mustard yellow'],
+  },
+  jersey: {
+    price: 12000,
+    label: isFrench ? 'Maillot de sport (EPS)' : 'PE Sports Jersey',
+    colors: isFrench ? ['Liseré orange', 'Liseré turquoise'] : ['Orange trim', 'Teal trim'],
+  },
+};
+const UNIFORM_SIZES = isFrench
+  ? ['2 à 3 ans', '4 à 5 ans', '6 à 7 ans', '8 à 9 ans', '10 à 11 ans', '12 à 13 ans', '14 à 15 ans']
+  : ['2 to 3 years', '4 to 5 years', '6 to 7 years', '8 to 9 years', '10 to 11 years', '12 to 13 years', '14 to 15 years'];
+
+const orderText = {
+  item: isFrench ? 'Article' : 'Item',
+  child: isFrench ? "Prénom et nom de l'enfant" : "Child's full name",
+  childClass: isFrench ? 'Classe' : 'Class',
+  product: isFrench ? 'Article' : 'Item',
+  color: isFrench ? 'Couleur' : 'Color',
+  size: isFrench ? 'Taille' : 'Size',
+  qty: isFrench ? 'Quantité' : 'Quantity',
+  choose: isFrench ? 'Choisir' : 'Choose',
+  chooseItemFirst: isFrench ? "Choisissez d'abord l'article" : 'Choose the item first',
+  remove: isFrench ? 'Supprimer' : 'Remove',
+  sending: isFrench ? 'Envoi en cours...' : 'Sending...',
+  submit: isFrench ? 'Envoyer la commande' : 'Send order',
+  success: isFrench
+    ? "Merci. Nous avons bien reçu votre commande. Le bureau d'administration vous contactera pour la confirmer."
+    : 'Thank you. We have received your order. The Administration Office will contact you to confirm it.',
+  error: isFrench
+    ? "Une erreur s'est produite. Veuillez réessayer, ou contactez-nous directement sur WhatsApp."
+    : 'Something went wrong. Please try again, or reach us directly on WhatsApp.',
+};
+
+function formatFcfa(amount) {
+  const digits = String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, isFrench ? ' ' : ',');
+  return `${digits} FCFA`;
+}
+
+function optionList(values, placeholder) {
+  return `<option value="">${placeholder}</option>` + values.map((v) => `<option value="${v}">${v}</option>`).join('');
+}
+
+function updateOrderTotal() {
+  if (!orderItemsEl || !orderTotalEl) return;
+  let total = 0;
+  orderItemsEl.querySelectorAll('.order-item').forEach((row) => {
+    const product = UNIFORM_CATALOG[row.querySelector('[data-role="product"]').value];
+    const qty = parseInt(row.querySelector('[data-role="qty"]').value, 10) || 0;
+    if (product) total += product.price * qty;
+  });
+  orderTotalEl.textContent = formatFcfa(total);
+}
+
+function renumberOrderItems() {
+  orderItemsEl.querySelectorAll('.order-item').forEach((row, i) => {
+    row.querySelector('.child-block-label').textContent = `${orderText.item} ${i + 1}`;
+    const removeBtn = row.querySelector('.child-block-remove');
+    if (removeBtn) removeBtn.setAttribute('aria-label', `${orderText.remove}, ${orderText.item} ${i + 1}`);
+  });
+}
+
+function addOrderItem() {
+  orderItemCount += 1;
+  const n = orderItemCount;
+  const prev = orderItemsEl.querySelector('.order-item:last-child');
+  const prevChild = prev ? prev.querySelector('[data-role="child"]').value : '';
+  const prevClass = prev ? prev.querySelector('[data-role="class"]').value : '';
+  const productOptions = Object.entries(UNIFORM_CATALOG)
+    .map(([key, p]) => `<option value="${key}">${p.label}, ${formatFcfa(p.price)}</option>`)
+    .join('');
+
+  const row = document.createElement('div');
+  row.className = 'child-block order-item';
+  row.innerHTML = `
+    <fieldset>
+      <legend class="child-block-label"></legend>
+      <div class="form-grid order-grid">
+        <div class="field">
+          <label for="oChild_${n}">${orderText.child}</label>
+          <input type="text" id="oChild_${n}" data-role="child" maxlength="100" autocomplete="off" aria-describedby="oChild_${n}-error" />
+          <span class="field-error" id="oChild_${n}-error" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="oClass_${n}">${orderText.childClass}</label>
+          <input type="text" id="oClass_${n}" data-role="class" maxlength="40" autocomplete="off" aria-describedby="oClass_${n}-error" />
+          <span class="field-error" id="oClass_${n}-error" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="oProduct_${n}">${orderText.product}</label>
+          <select id="oProduct_${n}" data-role="product" aria-describedby="oProduct_${n}-error"><option value="">${orderText.choose}</option>${productOptions}</select>
+          <span class="field-error" id="oProduct_${n}-error" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="oColor_${n}">${orderText.color}</label>
+          <select id="oColor_${n}" data-role="color" aria-describedby="oColor_${n}-error" disabled><option value="">${orderText.chooseItemFirst}</option></select>
+          <span class="field-error" id="oColor_${n}-error" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="oSize_${n}">${orderText.size}</label>
+          <select id="oSize_${n}" data-role="size" aria-describedby="oSize_${n}-error">${optionList(UNIFORM_SIZES, orderText.choose)}</select>
+          <span class="field-error" id="oSize_${n}-error" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="oQty_${n}">${orderText.qty}</label>
+          <select id="oQty_${n}" data-role="qty">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((q) => `<option value="${q}">${q}</option>`).join('')}</select>
+        </div>
+      </div>
+    </fieldset>`;
+
+  // Carry the child's name and class over to save typing when ordering several items.
+  row.querySelector('[data-role="child"]').value = prevChild;
+  row.querySelector('[data-role="class"]').value = prevClass;
+
+  const productSel = row.querySelector('[data-role="product"]');
+  const colorSel = row.querySelector('[data-role="color"]');
+  productSel.addEventListener('change', () => {
+    const product = UNIFORM_CATALOG[productSel.value];
+    colorSel.innerHTML = product ? optionList(product.colors, orderText.choose) : `<option value="">${orderText.chooseItemFirst}</option>`;
+    colorSel.disabled = !product;
+    updateOrderTotal();
+  });
+  row.querySelector('[data-role="qty"]').addEventListener('change', updateOrderTotal);
+
+  if (orderItemsEl.children.length > 0) {
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'child-block-remove';
+    removeBtn.textContent = orderText.remove;
+    removeBtn.addEventListener('click', () => {
+      row.remove();
+      renumberOrderItems();
+      updateOrderTotal();
+      addOrderItemBtn?.focus();
+    });
+    row.appendChild(removeBtn);
+  }
+
+  orderItemsEl.appendChild(row);
+  renumberOrderItems();
+  updateOrderTotal();
+  return row;
+}
+
+if (orderForm && orderItemsEl) {
+  addOrderItem();
+  addOrderItemBtn?.addEventListener('click', () => {
+    const row = addOrderItem();
+    row.querySelector('[data-role="product"]').focus();
+  });
+
+  orderForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (orderSubmitting) return;
+    orderSubmitting = true;
+
+    const honeypot = orderForm.company ? orderForm.company.value.trim() : '';
+    const elapsedSeconds = (Date.now() - formLoadedAt) / 1000;
+    if (honeypot || elapsedSeconds < MIN_SUBMIT_SECONDS) {
+      orderStatusEl.textContent = orderText.success;
+      orderStatusEl.className = 'form-status success';
+      orderSubmitting = false;
+      return;
+    }
+
+    const checks = [
+      { input: orderForm.orderParentName, run: () => validateRequiredText(orderForm.orderParentName, { min: 2, max: 100 }) },
+      { input: orderForm.orderPhone, run: () => validatePhoneField(orderForm.orderPhone, true) },
+    ];
+    if (orderForm.orderEmail.value.trim()) {
+      checks.push({ input: orderForm.orderEmail, run: () => validateEmailField(orderForm.orderEmail) });
+    } else {
+      setFieldError(orderForm.orderEmail, '');
+    }
+    const rows = [...orderItemsEl.querySelectorAll('.order-item')];
+    rows.forEach((row) => {
+      const child = row.querySelector('[data-role="child"]');
+      const cls = row.querySelector('[data-role="class"]');
+      checks.push({ input: child, run: () => validateRequiredText(child, { min: 2, max: 100 }) });
+      checks.push({ input: cls, run: () => validateRequiredText(cls, { min: 1, max: 40 }) });
+      ['product', 'color', 'size'].forEach((role) => {
+        const sel = row.querySelector(`[data-role="${role}"]`);
+        checks.push({ input: sel, run: () => validateSelectField(sel) });
+      });
+    });
+    checks.push({ input: orderForm.orderNotes, run: () => validateTextareaField(orderForm.orderNotes, { max: 1000 }) });
+
+    if (!runFormValidation(checks, orderStatusEl)) {
+      orderSubmitting = false;
+      return;
+    }
+
+    let total = 0;
+    const lines = rows.map((row, i) => {
+      const get = (role) => row.querySelector(`[data-role="${role}"]`).value;
+      const product = UNIFORM_CATALOG[get('product')];
+      const qty = parseInt(get('qty'), 10);
+      total += product.price * qty;
+      return `${i + 1}. ${qty} x ${product.label}, ${get('color')}, ${orderText.size.toLowerCase()} ${get('size')} (${get('child')}, ${get('class')}) = ${formatFcfa(product.price * qty)}`;
+    });
+
+    const parentName = orderForm.orderParentName.value.trim();
+    const payload = {
+      _subject: isFrench ? `Commande d'uniforme : ${parentName}` : `Uniform order: ${parentName}`,
+      form: 'Uniform order',
+      language: isFrench ? 'French' : 'English',
+      name: parentName,
+      phone: orderForm.orderPhone.value.trim(),
+      email: orderForm.orderEmail.value.trim() || null,
+      order: lines.join('\n'),
+      total: formatFcfa(total),
+      notes: orderForm.orderNotes.value.trim() || null,
+    };
+    if (payload.email) payload._replyto = payload.email;
+
+    orderSubmitBtn.disabled = true;
+    orderSubmitBtn.textContent = orderText.sending;
+    orderStatusEl.textContent = '';
+    orderStatusEl.className = 'form-status';
+
+    try {
+      const response = await fetch(UNIFORM_ORDER_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) throw new Error('Submission failed.');
+      orderForm.reset();
+      orderItemsEl.innerHTML = '';
+      addOrderItem();
+      orderStatusEl.textContent = orderText.success;
+      orderStatusEl.classList.add('success');
+    } catch (err) {
+      orderStatusEl.textContent = orderText.error;
+      orderStatusEl.classList.add('error');
+    } finally {
+      orderSubmitBtn.disabled = false;
+      orderSubmitBtn.textContent = orderText.submit;
+      orderSubmitting = false;
+    }
+  });
+}

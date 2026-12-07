@@ -39,6 +39,19 @@
 .bottoms-fig figcaption strong{display:block}
 .bottoms-rules{margin:28px 0 0;padding-left:1.2em;max-width:760px}
 .bottoms-rules li{margin-bottom:8px}
+.order-heading{font-family:var(--font-nav);font-size:1rem;font-weight:600;margin:32px 0 14px}
+.order-grid{grid-template-columns:repeat(3,1fr)}
+@media (max-width:860px){.order-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.order-grid{grid-template-columns:1fr}}
+.order-form .field{min-width:0}
+.order-form input,.order-form select,.order-form textarea{width:100%;min-width:0;box-sizing:border-box}
+@media (max-width:420px){.order-form.enroll-wrap{padding:24px 16px}.order-item.child-block{padding:16px 12px}}
+.order-grid input,.order-grid select{width:100%;min-width:0;box-sizing:border-box}
+.order-item select:disabled{opacity:.6}
+.order-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:4px}
+.order-total{margin:0;font-size:1.05rem}
+.order-total strong{margin-left:6px}
+.order-notes{margin-top:24px}
 </style>
 </head>
 <body>
@@ -153,6 +166,53 @@
   </div>
 </section>
 
+<section class="section section-alt" id="order">
+  <div class="container">
+    <p class="eyebrow reveal">Commander en ligne</p>
+    <p class="reveal" style="margin-top:-8px;max-width:760px">Commandez ici les polos scolaires et les maillots de sport. Choisissez l'article, la couleur et la taille de votre enfant. Le bureau d'administration vous contactera pour confirmer la commande, le paiement et le retrait.</p>
+    <form class="enroll-wrap reveal order-form" id="uniformOrderForm" novalidate>
+      <div class="hp-field" aria-hidden="true">
+        <label for="orderCompany">Laissez ce champ vide</label>
+        <input type="text" id="orderCompany" name="company" tabindex="-1" autocomplete="off" />
+      </div>
+      <input type="hidden" name="loaded_at" value="" />
+      <div class="form-grid">
+        <div class="field full">
+          <label for="orderParentName">Nom complet du parent</label>
+          <input type="text" id="orderParentName" name="orderParentName" autocomplete="name" required maxlength="100" aria-describedby="orderParentName-error" />
+          <span class="field-error" id="orderParentName-error" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="orderPhone">Numéro de téléphone ou WhatsApp</label>
+          <input type="tel" id="orderPhone" name="orderPhone" placeholder="+225 01 23 45 67 89" autocomplete="tel" required maxlength="20" aria-describedby="orderPhone-error" />
+          <span class="field-error" id="orderPhone-error" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="orderEmail">Adresse e-mail, facultatif</label>
+          <input type="email" id="orderEmail" name="orderEmail" autocomplete="email" maxlength="254" aria-describedby="orderEmail-error" />
+          <span class="field-error" id="orderEmail-error" role="alert"></span>
+        </div>
+      </div>
+      <h3 class="order-heading">Articles</h3>
+      <div id="orderItems"></div>
+      <div class="order-actions">
+        <button type="button" class="btn btn-ghost" id="addOrderItem">+ Ajouter un article</button>
+        <p class="order-total">Total estimé <strong id="orderTotal">0 FCFA</strong></p>
+      </div>
+      <div class="field full order-notes">
+        <label for="orderNotes">Remarques, facultatif</label>
+        <textarea id="orderNotes" name="orderNotes" rows="3" maxlength="1000" aria-describedby="orderNotes-error"></textarea>
+        <span class="field-error" id="orderNotes-error" role="alert"></span>
+      </div>
+      <div class="form-footer">
+        <button type="submit" class="btn btn-primary" id="orderSubmitBtn">Envoyer la commande</button>
+        <span class="form-status" id="orderFormStatus" role="status" aria-live="polite"></span>
+      </div>
+      <p class="form-privacy-note">Nous utilisons ces informations uniquement pour traiter votre commande d'uniforme. Consultez notre <a href="privacy-policy-fr.html">politique de confidentialité</a>.</p>
+    </form>
+  </div>
+</section>
+
 <section class="section container prose reveal">
   <h2>Collection Uniforme</h2>
   <ul>
@@ -162,7 +222,7 @@
   <h2>Consignes</h2>
   <p>Les polos et tenues de sport sont disponibles auprès du bureau d'administration de l'école. Les hauts de l'uniforme sont associés à un pantalon, un short, une jupe ou un legging kaki ou bleu marine, acheté séparément. Les jeans ne sont pas autorisés. Les jupes, jupes-shorts et shorts ne doivent pas être plus courts que 5 cm au dessus du genou. Nous recommandons d'acheter plusieurs hauts pour un uniforme propre tout au long de la semaine.</p>
   <h2>Commande</h2>
-  <p>Les uniformes peuvent être achetés directement auprès du bureau d'administration avant la rentrée scolaire, ou tout au long de l'année selon disponibilité.</p>
+  <p>Les polos et maillots de sport peuvent être commandés en ligne grâce au <a href="#order">formulaire de commande</a> de cette page, ou achetés directement auprès du bureau d'administration avant la rentrée scolaire, ou tout au long de l'année selon disponibilité.</p>
 </section>
 </main>
 
@@ -207,7 +267,7 @@
   <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.02 3C9.4 3 4 8.37 4 14.98c0 2.36.68 4.55 1.86 6.42L4 29l7.8-1.82a12.9 12.9 0 0 0 4.22.7h.01c6.62 0 12.02-5.37 12.02-11.98C28.05 8.37 22.65 3 16.02 3zm0 21.86h-.01a10.8 10.8 0 0 1-3.7-.66l-.53-.2-4.63 1.08 1.1-4.5-.34-.55a9.86 9.86 0 0 1-1.51-5.05c0-5.47 4.46-9.92 9.94-9.92 5.47 0 9.92 4.45 9.92 9.92 0 5.47-4.45 9.88-9.94 9.88zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47a8.9 8.9 0 0 1-1.65-2.05c-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.6-.91-2.2-.24-.57-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.47 0 1.46 1.06 2.87 1.21 3.07.15.2 2.09 3.2 5.07 4.48.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
   <span class="whatsapp-bubble-label">Discutez avec nous</span>
 </a>
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
