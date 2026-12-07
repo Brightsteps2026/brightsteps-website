@@ -132,3 +132,21 @@
   .home-cards-4 .home-card p { font-size: 0.86rem; line-height: 1.4; }
   .home-card img { border-radius: 12px; }
 }
+
+/* Collage: each photo floats gently on its own rhythm (uses `translate`, so it combines with the scroll drift) */
+@keyframes collage-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -12px; }
+}
+@keyframes collage-float-alt {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 6px -9px; }
+}
+.campus-collage.is-live .collage-a { animation: collage-float 7s ease-in-out infinite; }
+.campus-collage.is-live .collage-b { animation: collage-float-alt 6s ease-in-out -1.5s infinite; }
+.campus-collage.is-live .collage-c { animation: collage-float 8s ease-in-out -3s infinite; }
+.campus-collage.is-live .collage-d { animation: collage-float-alt 6.5s ease-in-out -4.5s infinite; }
+.collage-d img { object-position: 72% 58%; }
+@media (prefers-reduced-motion: reduce) {
+  .campus-collage .collage-item { animation: none !important; }
+}
