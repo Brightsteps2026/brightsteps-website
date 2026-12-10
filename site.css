@@ -183,7 +183,7 @@ h3 { font-size: var(--step-2); letter-spacing: -0.01em; line-height: 1.15; }
 .nav-links .nav-apply-link:hover { background: var(--maroon); color: var(--porcelain); }
 .nav-links .nav-lang-link {
   height: 44px; min-width: 44px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center;
-  border: 1px solid var(--line); border-radius: 2px; text-decoration: none; font-weight: 600; color: var(--ink);
+  border: 1px solid var(--line); border-radius: 14px; text-decoration: none; font-weight: 600; color: var(--ink);
 }
 .nav-links .nav-lang-link:hover { border-color: var(--maroon); color: var(--maroon); }
 
