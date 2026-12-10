@@ -178,3 +178,6 @@
   .collage-d { width: 40%; height: 40%; left: 4%; }
   .collage-c { width: 54%; height: 28%; bottom: 3%; }
 }
+
+/* Hero buttons: rounded corners to match the rest of the homepage */
+.hero-actions .btn { border-radius: 14px; }
