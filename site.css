@@ -173,12 +173,12 @@ h3 { font-size: var(--step-2); letter-spacing: -0.01em; line-height: 1.15; }
 .nav-links .nav-portal-link {
   white-space: nowrap;
   height: 44px; padding: 0 18px; display: inline-flex; align-items: center;
-  background: var(--maroon); color: var(--porcelain); text-decoration: none; border-radius: 2px; font-weight: 600;
+  background: var(--maroon); color: var(--porcelain); text-decoration: none; border-radius: 14px; font-weight: 600;
 }
 .nav-links .nav-portal-link:hover { background: var(--maroon-deep); }
 .nav-links .nav-apply-link {
   white-space: nowrap; height: 44px; padding: 0 18px; display: inline-flex; align-items: center;
-  border: 1px solid var(--maroon); color: var(--maroon); text-decoration: none; border-radius: 2px; font-weight: 600;
+  border: 1px solid var(--maroon); color: var(--maroon); text-decoration: none; border-radius: 14px; font-weight: 600;
 }
 .nav-links .nav-apply-link:hover { background: var(--maroon); color: var(--porcelain); }
 .nav-links .nav-lang-link {
