@@ -20,8 +20,8 @@ import re
 import sys
 from pathlib import Path
 
-SITE_CSS_V = 25
-PAGES_CSS_V = 19
+SITE_CSS_V = 26
+PAGES_CSS_V = 20
 
 ROOT = Path(__file__).resolve().parent
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com" />\n'

@@ -510,3 +510,42 @@ h3 { font-size: var(--step-2); letter-spacing: -0.01em; line-height: 1.15; }
 .section-maroon .text-link { color: var(--porcelain); }
 .section-maroon a:focus-visible { outline-color: var(--gold); }
 .whatsapp-bubble { box-shadow: 0 0 0 2px rgba(253, 252, 250, 0.95), 0 14px 30px -12px rgba(42, 7, 14, 0.55); }
+
+/* ==========================================================
+   Uniform rounded corners, sitewide (Dec 2026)
+   Buttons and fields: 14px. Cards, panels and photos: 18px.
+   Small tags and badges: 10px. Keep this block LAST.
+   ========================================================== */
+:root { --r-btn: 14px; --r-card: 18px; --r-tag: 10px; --radius-card: 18px; }
+
+/* Buttons, toggles, fields */
+.btn, .btn-solid, .btn-light, .btn-primary, .btn-outline, .nav-toggle, .skip-link,
+.nav-links .nav-portal-link, .nav-links .nav-apply-link, .lang-toggle,
+.life-filter-btn, .fee-plans > summary, .apply-card-step a, .apply-card .btn,
+.field input, .field select, .field textarea, button.btn, a.btn,
+input[type="text"], input[type="email"], input[type="tel"], input[type="date"], input[type="number"], select, textarea {
+  border-radius: var(--r-btn) !important;
+}
+
+/* Cards, panels, boxes */
+.block, .uniform-item, .photo-card, .value-card, .program-card, .enroll-wrap,
+.vacancy-item, .step-item, .contact-card, .calendar-image, .date-card, .faq-item,
+.child-block, .tuition-card, .canteen-price-card, .life-card, .menu-board, .menu-board-link,
+.apply-card, .apply-docs, .policy-group, .next-year-note, .fee-callouts, .nav-dropdown-menu,
+.cal-month, .up-card, .quicklinks-list a, .video-wrap, .fee-plans {
+  border-radius: var(--r-card) !important;
+}
+.tuition-card, .fee-callouts, .apply-card, .calendar-image, .video-wrap, .menu-board, .menu-board-link { overflow: hidden; }
+
+/* Small tags and badges */
+.date-badge, .date-tag, .life-tag, .canteen-price-badge, .next-year-tag, .hero-banner-announce,
+.next-year-inline > span:first-child, .step-tag-pill {
+  border-radius: var(--r-tag) !important;
+}
+
+/* Photos inside content */
+.life-gallery picture, .calendar-image img, .prose img, .photo-card > picture, .menu-board img {
+  border-radius: var(--r-card);
+}
+.approach-beyond picture, .approach-beyond img, .approach-photo picture, .home-card picture { border-radius: var(--r-card); overflow: hidden; }
+.fee-policies-note { border-radius: var(--r-tag); }
