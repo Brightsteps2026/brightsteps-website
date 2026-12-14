@@ -30,7 +30,7 @@ form's settings there, nothing on the website itself needs to change.
 The Open House RSVP form (`open-house.html` and `open-house-fr.html`,
 script in `open-house.js`) sends to the same Formspree inbox as the
 contact form. Each reply arrives with a subject starting
-"Open House RSVP" (or "Portes ouvertes" in French), so you can filter
+"Open House RSVP" (or "Journée portes ouvertes" in French), so you can filter
 them in your inbox or export them as a list from the Formspree
 dashboard. Short links for the flyer QR code:
 bischoolci.org/open-house and bischoolci.org/portes-ouvertes, plus the

@@ -135,7 +135,7 @@
     var children = form.rsvpChildren.value;
     var email = form.rsvpEmail.value.trim();
     var payload = {
-      _subject: (fr ? 'Portes ouvertes, inscription : ' : 'Open House RSVP: ') + name +
+      _subject: (fr ? 'Journée portes ouvertes, inscription : ' : 'Open House RSVP: ') + name +
         ' (' + adults + (fr ? ' adulte(s), ' : ' adult(s), ') + children + (fr ? ' enfant(s))' : ' child(ren))'),
       form: 'Open House RSVP, January 30, 2027',
       language: fr ? 'French' : 'English',
