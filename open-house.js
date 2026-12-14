@@ -97,6 +97,15 @@
     }).join('\n') || null;
   }
 
+  /* Show the referring family's name only for a BrightSteps family referral */
+  var refField = document.getElementById('rsvpRefField');
+  function toggleRef() {
+    var show = form.rsvpHeard.value === 'referral';
+    refField.hidden = !show;
+    if (!show) form.rsvpReferrer.value = '';
+  }
+  form.rsvpHeard.addEventListener('change', toggleRef);
+
   form.rsvpName.addEventListener('blur', checkName);
   form.rsvpPhone.addEventListener('blur', checkPhone);
   form.rsvpEmail.addEventListener('blur', checkEmail);
@@ -138,6 +147,7 @@
       children_details: kidsSummary(),
       family: selectedText(form.rsvpFamily),
       heard_about_us: selectedText(form.rsvpHeard),
+      referred_by_family: form.rsvpReferrer.value.trim() || null,
       questions: form.rsvpQuestions.value.trim() || null
     };
     if (email) payload._replyto = email;
@@ -168,6 +178,7 @@
   function showDone() {
     form.reset();
     renderKids();
+    toggleRef();
     form.hidden = true;
     done.hidden = false;
     done.focus();

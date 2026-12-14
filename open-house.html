@@ -33,7 +33,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="site.css?v=29" />
 <link rel="stylesheet" href="pages.css?v=20" />
-<link rel="stylesheet" href="open-house.css?v=2" />
+<link rel="stylesheet" href="open-house.css?v=3" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"BrightSteps Open House","startDate":"2027-01-30T15:00:00+00:00","endDate":"2027-01-30T17:00:00+00:00","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","isAccessibleForFree":true,"location":{"@type":"Place","name":"BrightSteps International School","address":{"@type":"PostalAddress","streetAddress":"Mockeyville, near the Château d'Eau","addressLocality":"Grand-Bassam","addressCountry":"CI"}},"organizer":{"@type":"EducationalOrganization","name":"BrightSteps International School","url":"https://www.bischoolci.org/"},"image":"https://www.bischoolci.org/campus-entrance-lg.jpg","url":"https://www.bischoolci.org/open-house.html"}</script>
 </head>
 <body>
@@ -172,8 +172,12 @@
           <select id="rsvpFamily" name="rsvpFamily"><option value="new">No, we are new to BrightSteps</option><option value="current">Yes, my child is at BrightSteps</option></select>
         </div>
         <div class="field">
-          <label for="rsvpHeard">How did you hear about the Open House? Optional</label>
-          <select id="rsvpHeard" name="rsvpHeard"><option value="">Choose one</option><option value="flyer">Flyer</option><option value="friend">A friend or family member</option><option value="social">Facebook, Instagram or TikTok</option><option value="whatsapp">WhatsApp</option><option value="website">Our website</option><option value="other">Other</option></select>
+          <label for="rsvpHeard">How did you hear about us? Optional</label>
+          <select id="rsvpHeard" name="rsvpHeard"><option value="">Choose one</option><option value="flyer">Flyer</option><option value="referral">Referred by a BrightSteps family</option><option value="friend">A friend or relative</option><option value="social">Facebook, Instagram or TikTok</option><option value="whatsapp">WhatsApp</option><option value="website">Our website</option><option value="other">Other</option></select>
+        </div>
+        <div class="field full" id="rsvpRefField" hidden>
+          <label for="rsvpReferrer">Name of the family who referred you, optional</label>
+          <input type="text" id="rsvpReferrer" name="rsvpReferrer" maxlength="100" />
         </div>
         <div class="field">
           <label for="rsvpAdults">Adults coming</label>
@@ -294,7 +298,7 @@
   <span class="whatsapp-bubble-label">Chat with us</span>
 </a>
 <script src="script.js?v=7"></script>
-<script src="open-house.js?v=2"></script>
+<script src="open-house.js?v=3"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

@@ -239,3 +239,4 @@
 .oh-kid .field { min-width: 0; }
 .oh-kid .field input, .oh-kid .field select { width: 100%; min-width: 0; box-sizing: border-box; }
 @media (max-width: 700px) { .oh-kid-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .oh-kid-grid .field:last-child { grid-column: 1 / -1; } }
+.oh-rsvp .field[hidden] { display: none; }
