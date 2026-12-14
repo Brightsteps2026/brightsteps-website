@@ -253,3 +253,8 @@
   .hn-cal { padding: 20px; }
   .news-events .home-head { margin-bottom: 28px; }
 }
+
+/* Hero welcome line above the tagline */
+.hero-welcome { margin: 0 0 18px; font-family: var(--sans); font-size: clamp(1rem, 0.9rem + 0.4vw, 1.2rem); font-weight: 500; line-height: 1.4; color: rgba(253, 252, 250, 0.92); max-width: 30ch; animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero-akwaba { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.35em; color: var(--gold); margin-right: 4px; }
+@media (max-width: 860px) { .hero-welcome { margin-bottom: 14px; } }
