@@ -229,3 +229,8 @@
 @media (max-width: 760px) {
   .hn-cards { grid-template-columns: 1fr; }
 }
+/* Director photo on the homepage: a circle, like the About page */
+.dw-grid { grid-template-columns: minmax(200px, 280px) minmax(0, 1fr); }
+.dw-photo picture, .dw-photo img { border-radius: 50%; }
+.dw-photo { box-shadow: 0 0 0 8px var(--porcelain), 0 0 0 9px var(--line); border-radius: 50%; width: fit-content; }
+@media (max-width: 860px) { .dw-photo { max-width: 200px; } }
