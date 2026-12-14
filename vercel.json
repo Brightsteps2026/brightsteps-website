@@ -22,6 +22,16 @@
       "permanent": false
     },
     {
+      "source": "/rsvp",
+      "destination": "/open-house.html",
+      "permanent": false
+    },
+    {
+      "source": "/rsvp-fr",
+      "destination": "/open-house-fr.html",
+      "permanent": false
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true

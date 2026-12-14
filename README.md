@@ -33,7 +33,8 @@ contact form. Each reply arrives with a subject starting
 "Open House RSVP" (or "Portes ouvertes" in French), so you can filter
 them in your inbox or export them as a list from the Formspree
 dashboard. Short links for the flyer QR code:
-bischoolci.org/open-house and bischoolci.org/portes-ouvertes.
+bischoolci.org/open-house and bischoolci.org/portes-ouvertes, plus the
+shortest ones, bischoolci.org/rsvp and bischoolci.org/rsvp-fr.
 
 ## Publishing to GitHub
 
