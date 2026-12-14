@@ -234,3 +234,22 @@
 .dw-photo picture, .dw-photo img { border-radius: 50%; }
 .dw-photo { box-shadow: 0 0 0 8px var(--porcelain), 0 0 0 9px var(--line); border-radius: 50%; width: fit-content; }
 @media (max-width: 860px) { .dw-photo { max-width: 200px; } }
+/* Phone layout for the Director welcome (must stay after the rules above) */
+@media (max-width: 860px) {
+  .dw-grid { grid-template-columns: 1fr; gap: 28px; justify-items: start; }
+  .dw-photo { max-width: 180px; }
+  .dw-text h2 { font-size: clamp(2rem, 8vw, 2.6rem); }
+  .dw-links { gap: 14px 28px; }
+}
+/* Phone: compact news rows (small photo beside the title) */
+@media (max-width: 760px) {
+  .hn-cards { gap: 12px; }
+  .hn-card a { display: grid; grid-template-columns: 104px minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 14px; padding: 10px; }
+  .hn-photo { grid-row: 1 / span 3; aspect-ratio: 1 / 1; border-radius: 12px; align-self: start; }
+  .hn-meta { margin: 2px 0 6px; font-size: 0.75rem; gap: 6px 8px; }
+  .hn-tag { padding: 2px 8px; }
+  .hn-title { margin: 0; font-size: 1.02rem; line-height: 1.3; }
+  .hn-excerpt, .hn-more { display: none; }
+  .hn-cal { padding: 20px; }
+  .news-events .home-head { margin-bottom: 28px; }
+}
