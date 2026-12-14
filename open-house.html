@@ -33,7 +33,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="site.css?v=29" />
 <link rel="stylesheet" href="pages.css?v=20" />
-<link rel="stylesheet" href="open-house.css?v=1" />
+<link rel="stylesheet" href="open-house.css?v=2" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"BrightSteps Open House","startDate":"2027-01-30T15:00:00+00:00","endDate":"2027-01-30T17:00:00+00:00","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","isAccessibleForFree":true,"location":{"@type":"Place","name":"BrightSteps International School","address":{"@type":"PostalAddress","streetAddress":"Mockeyville, near the Château d'Eau","addressLocality":"Grand-Bassam","addressCountry":"CI"}},"organizer":{"@type":"EducationalOrganization","name":"BrightSteps International School","url":"https://www.bischoolci.org/"},"image":"https://www.bischoolci.org/campus-entrance-lg.jpg","url":"https://www.bischoolci.org/open-house.html"}</script>
 </head>
 <body>
@@ -168,6 +168,14 @@
           <span class="field-error" id="rsvpEmail-error" role="alert"></span>
         </div>
         <div class="field">
+          <label for="rsvpFamily">Are you a BrightSteps family?</label>
+          <select id="rsvpFamily" name="rsvpFamily"><option value="new">No, we are new to BrightSteps</option><option value="current">Yes, my child is at BrightSteps</option></select>
+        </div>
+        <div class="field">
+          <label for="rsvpHeard">How did you hear about the Open House? Optional</label>
+          <select id="rsvpHeard" name="rsvpHeard"><option value="">Choose one</option><option value="flyer">Flyer</option><option value="friend">A friend or family member</option><option value="social">Facebook, Instagram or TikTok</option><option value="whatsapp">WhatsApp</option><option value="website">Our website</option><option value="other">Other</option></select>
+        </div>
+        <div class="field">
           <label for="rsvpAdults">Adults coming</label>
           <select id="rsvpAdults" name="rsvpAdults"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
         </div>
@@ -175,17 +183,24 @@
           <label for="rsvpChildren">Children coming</label>
           <select id="rsvpChildren" name="rsvpChildren"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
         </div>
-        <div class="field full">
-          <label for="rsvpAges">Children's ages or classes, optional</label>
-          <input type="text" id="rsvpAges" name="rsvpAges" maxlength="200" placeholder="For example: 4 years, Grade 2" />
-        </div>
-        <div class="field">
-          <label for="rsvpFamily">Are you a BrightSteps family?</label>
-          <select id="rsvpFamily" name="rsvpFamily"><option value="new">No, we are new to BrightSteps</option><option value="current">Yes, my child is at BrightSteps</option></select>
-        </div>
-        <div class="field">
-          <label for="rsvpHeard">How did you hear about the Open House? Optional</label>
-          <select id="rsvpHeard" name="rsvpHeard"><option value="">Choose one</option><option value="flyer">Flyer</option><option value="friend">A friend or family member</option><option value="social">Facebook, Instagram or TikTok</option><option value="whatsapp">WhatsApp</option><option value="website">Our website</option><option value="other">Other</option></select>
+        <div class="full oh-kids" id="rsvpKids">
+          <fieldset class="oh-kid" data-kid="1">
+            <legend>Child <span class="oh-kid-n">1</span></legend>
+            <div class="oh-kid-grid">
+              <div class="field">
+                <label for="kidName1">First name</label>
+                <input type="text" id="kidName1" name="kidName1" maxlength="60" autocomplete="off" data-role="name" />
+              </div>
+              <div class="field">
+                <label for="kidAge1">Age</label>
+                <select id="kidAge1" name="kidAge1" data-role="age"><option value="">Choose</option><option value="1">1 year</option><option value="2">2 years</option><option value="3">3 years</option><option value="4">4 years</option><option value="5">5 years</option><option value="6">6 years</option><option value="7">7 years</option><option value="8">8 years</option><option value="9">9 years</option><option value="10">10 years</option><option value="11">11 years</option><option value="12">12 years</option><option value="13">13 years</option><option value="14">14 years</option><option value="15">15 years</option></select>
+              </div>
+              <div class="field">
+                <label for="kidGrade1">Class for 2027–2028</label>
+                <select id="kidGrade1" name="kidGrade1" data-role="grade"><option value="">Choose</option><option value="Pre-Nursery">Pre-Nursery</option><option value="Pre-K">Pre-K</option><option value="Kindergarten">Kindergarten</option><option value="Grade 1">Grade 1</option><option value="Grade 2">Grade 2</option><option value="Grade 3">Grade 3</option><option value="Grade 4">Grade 4</option><option value="Grade 5">Grade 5</option><option value="Grade 6">Grade 6</option><option value="Grade 7">Grade 7</option><option value="Grade 8">Grade 8</option><option value="Not sure yet">Not sure yet</option></select>
+              </div>
+            </div>
+          </fieldset>
         </div>
         <div class="field full">
           <label for="rsvpQuestions">Questions or anything we should know, optional</label>
@@ -279,7 +294,7 @@
   <span class="whatsapp-bubble-label">Chat with us</span>
 </a>
 <script src="script.js?v=7"></script>
-<script src="open-house.js?v=1"></script>
+<script src="open-house.js?v=2"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

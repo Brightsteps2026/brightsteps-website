@@ -63,6 +63,40 @@
     return setError(form.rsvpEmail, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) && v.length <= 254 ? '' : T.email);
   }
 
+  /* One block per child: name, age and class. Block 1 is in the HTML; the rest are copies. */
+  var kidsBox = document.getElementById('rsvpKids');
+  var kidTemplate = kidsBox.querySelector('.oh-kid').cloneNode(true);
+
+  function renderKids() {
+    var n = parseInt(form.rsvpChildren.value, 10) || 0;
+    var blocks = kidsBox.querySelectorAll('.oh-kid');
+    for (var i = blocks.length; i < n; i++) {
+      var b = kidTemplate.cloneNode(true);
+      var k = i + 1;
+      b.setAttribute('data-kid', k);
+      b.querySelector('.oh-kid-n').textContent = k;
+      Array.prototype.forEach.call(b.querySelectorAll('[id]'), function (el) {
+        var id = el.id.replace(/\d+$/, k);
+        var lab = b.querySelector('label[for="' + el.id + '"]');
+        if (lab) lab.setAttribute('for', id);
+        el.id = id; el.name = id; el.value = '';
+      });
+      kidsBox.appendChild(b);
+    }
+    for (var j = blocks.length - 1; j >= n; j--) blocks[j].remove();
+    kidsBox.hidden = n === 0;
+  }
+  form.rsvpChildren.addEventListener('change', renderKids);
+  renderKids();
+
+  function kidsSummary() {
+    return Array.prototype.map.call(kidsBox.querySelectorAll('.oh-kid'), function (b, i) {
+      var get = function (r) { return b.querySelector('[data-role="' + r + '"]').value.trim(); };
+      var parts = [get('name') || '-', get('age') ? get('age') + (fr ? ' ans' : ' years') : '-', get('grade') || '-'];
+      return (i + 1) + '. ' + parts.join(', ');
+    }).join('\n') || null;
+  }
+
   form.rsvpName.addEventListener('blur', checkName);
   form.rsvpPhone.addEventListener('blur', checkPhone);
   form.rsvpEmail.addEventListener('blur', checkEmail);
@@ -101,7 +135,7 @@
       email: email || null,
       adults: adults,
       children: children,
-      children_ages_or_grades: form.rsvpAges.value.trim() || null,
+      children_details: kidsSummary(),
       family: selectedText(form.rsvpFamily),
       heard_about_us: selectedText(form.rsvpHeard),
       questions: form.rsvpQuestions.value.trim() || null
@@ -133,6 +167,7 @@
 
   function showDone() {
     form.reset();
+    renderKids();
     form.hidden = true;
     done.hidden = false;
     done.focus();
