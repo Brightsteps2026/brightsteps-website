@@ -181,3 +181,51 @@
 
 /* Hero buttons: rounded corners to match the rest of the homepage */
 .hero-actions .btn { border-radius: 14px; }
+
+/* ============ Director welcome (homepage) ============ */
+.director-welcome { background: var(--porcelain); border-top: 1px solid var(--line); }
+.dw-grid { display: grid; grid-template-columns: minmax(220px, 340px) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.dw-photo { margin: 0; }
+.dw-photo picture, .dw-photo img { display: block; width: 100%; height: auto; border-radius: 18px; overflow: hidden; aspect-ratio: 1 / 1; object-fit: cover; }
+.dw-text h2 { margin: 0 0 20px; }
+.dw-text p { max-width: 62ch; color: var(--ink); }
+.dw-sign { margin: 24px 0 0; display: flex; flex-direction: column; gap: 2px; }
+.dw-sign strong { font-family: var(--serif); font-weight: 500; font-size: var(--step-1); }
+.dw-sign span { color: var(--ink-soft); font-size: var(--step--1); }
+.dw-links { display: flex; flex-wrap: wrap; gap: 14px 32px; margin: 28px 0 0; }
+@media (max-width: 860px) {
+  .dw-grid { grid-template-columns: 1fr; }
+  .dw-photo { max-width: 260px; }
+}
+
+/* ============ News and events (homepage) ============ */
+.news-events { border-top: 1px solid var(--line); }
+.hn-grid { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(260px, 1fr); gap: clamp(32px, 4vw, 56px); align-items: start; }
+.hn-sub { font-family: var(--sans); font-size: var(--step--1); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 18px; }
+.hn-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.hn-card a { display: flex; flex-direction: column; height: 100%; padding: 10px 10px 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--porcelain); color: var(--ink); text-decoration: none; transition: box-shadow .2s ease, transform .2s ease; }
+.hn-card a:hover { box-shadow: 0 10px 28px rgba(92, 18, 32, 0.10); transform: translateY(-2px); }
+.hn-photo { display: block; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 10; background: var(--stone); }
+.hn-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hn-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 16px 10px 8px; font-size: 0.8rem; color: var(--ink-soft); }
+.hn-tag { background: var(--maroon); color: var(--porcelain); padding: 3px 10px; border-radius: 10px; font-weight: 600; }
+.hn-title { display: block; margin: 0 10px 8px; font-family: var(--serif); font-size: 1.2rem; line-height: 1.25; }
+.hn-excerpt { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin: 0 10px 14px; font-size: 0.92rem; color: var(--ink-soft); line-height: 1.5; }
+.hn-more { margin: auto 10px 0; font-weight: 600; font-size: 0.92rem; color: var(--maroon); text-decoration: underline; text-underline-offset: 4px; }
+.hn-cal { padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--porcelain); }
+.hn-events { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.hn-ev { display: flex; gap: 16px; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.hn-ev:last-child { border-bottom: 0; padding-bottom: 0; }
+.hn-day { flex: none; width: 58px; height: 62px; border-radius: 14px; background: var(--maroon); color: var(--porcelain); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+.hn-day span { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.85; }
+.hn-day strong { font-family: var(--serif); font-size: 1.6rem; font-weight: 500; margin-top: 4px; }
+.hn-ev-text { display: flex; flex-direction: column; gap: 3px; }
+.hn-ev-text strong { font-weight: 600; }
+.hn-ev-text span { font-size: 0.88rem; color: var(--ink-soft); }
+.hn-grid .home-more { margin: 24px 0 0; }
+@media (max-width: 1100px) {
+  .hn-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .hn-cards { grid-template-columns: 1fr; }
+}
