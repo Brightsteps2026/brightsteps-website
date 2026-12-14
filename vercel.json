@@ -12,6 +12,16 @@
       "permanent": true
     },
     {
+      "source": "/open-house",
+      "destination": "/open-house.html",
+      "permanent": false
+    },
+    {
+      "source": "/portes-ouvertes",
+      "destination": "/open-house-fr.html",
+      "permanent": false
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true
