@@ -1,0 +1,5 @@
+Contact: mailto:info@bischoolci.org
+Expires: 2027-12-31T23:59:00.000Z
+Preferred-Languages: en, fr
+Canonical: https://www.bischoolci.org/.well-known/security.txt
+Policy: https://www.bischoolci.org/privacy-policy.html
