@@ -1154,10 +1154,51 @@ if (clubForm && clubChildrenEl) {
   const statusBox = document.getElementById('clubFormStatus');
   const submit = document.getElementById('clubSubmitBtn');
   const submitLabel = submit.textContent;
-  const successText = tr(
-    'Thank you. We have received your registration and will contact you to confirm the place and the fee.',
-    'Merci. Nous avons bien reçu votre inscription et vous contacterons pour confirmer la place et le montant.',
-  );
+  // After sending, the form is replaced by a clear thank you message.
+  const thanks = document.createElement('div');
+  thanks.className = 'enroll-wrap club-thanks';
+  thanks.tabIndex = -1;
+  thanks.setAttribute('role', 'status');
+  thanks.hidden = true;
+  clubForm.after(thanks);
+  const intro = [...clubForm.parentElement.children].filter((el) => el !== clubForm && el !== thanks);
+  const showThanks = (parentName, childNames) => {
+    thanks.innerHTML = `
+      <span class="club-thanks-mark" aria-hidden="true">✓</span>
+      <h2></h2>
+      <p class="club-thanks-lead"></p>
+      <h3>${tr('What happens next', 'Et maintenant ?')}</h3>
+      <ol>
+        <li>${tr('We will contact you by phone, WhatsApp or email to confirm the club, the day and the fee.', 'Nous vous contacterons par téléphone, WhatsApp ou e-mail pour confirmer le club, le jour et le montant.')}</li>
+        <li>${tr('Please wait for our confirmation before you pay.', 'Merci d\'attendre notre confirmation avant de payer.')}</li>
+        <li>${tr('Clubs resume Monday, January 11.', 'Les clubs reprennent le lundi 11 janvier.')}</li>
+      </ol>
+      <p>${tr('Questions?', 'Des questions ?')} <a href="mailto:clubs@bischoolci.org">clubs@bischoolci.org</a>, WhatsApp <a href="https://wa.me/2250710110133">07 10 11 01 33</a></p>
+      <div class="club-thanks-actions">
+        <a class="btn btn-primary" href="${isFrench ? 'index-fr.html' : 'index.html'}">${tr('Discover our school', 'Découvrir notre école')}</a>
+        <button type="button" class="btn btn-ghost">${tr('Send another registration', 'Envoyer une autre inscription')}</button>
+      </div>`;
+    // Names are typed by the visitor, so they are added as plain text only.
+    thanks.querySelector('h2').textContent = parentName
+      ? tr(`Thank you, ${parentName}!`, `Merci, ${parentName} !`) : tr('Thank you!', 'Merci !');
+    const names = childNames.join(', ');
+    thanks.querySelector('.club-thanks-lead').textContent = names
+      ? tr(`We have received the registration for ${names}. Thank you for choosing BrightSteps Clubs.`, `Nous avons bien reçu l'inscription de ${names}. Merci d'avoir choisi les clubs BrightSteps.`)
+      : tr('We have received your registration.', 'Nous avons bien reçu votre inscription.');
+    thanks.querySelector('button').addEventListener('click', () => {
+      thanks.hidden = true;
+      clubForm.hidden = false;
+      intro.forEach((el) => { el.hidden = false; });
+      statusBox.textContent = '';
+      statusBox.className = 'form-status';
+      clubForm.elements.clubParentName.focus();
+    });
+    clubForm.hidden = true;
+    intro.forEach((el) => { el.hidden = true; });
+    thanks.hidden = false;
+    thanks.focus({ preventScroll: true });
+    thanks.scrollIntoView({ block: 'start' });
+  };
   addClubChild();
   document.getElementById('addClubChild').addEventListener('click', () => {
     addClubChild().querySelector('[data-role="name"]').focus();
@@ -1168,8 +1209,7 @@ if (clubForm && clubChildrenEl) {
     if (clubSubmitting) return;
     const f = clubForm.elements;
     if (f.company.value.trim() || (Date.now() - formLoadedAt) / 1000 < MIN_SUBMIT_SECONDS) {
-      statusBox.textContent = successText;
-      statusBox.className = 'form-status success';
+      showThanks('', []);
       return;
     }
 
@@ -1317,8 +1357,7 @@ if (clubForm && clubChildrenEl) {
       clubForm.reset();
       clubChildrenEl.innerHTML = '';
       addClubChild();
-      statusBox.textContent = successText;
-      statusBox.className = 'form-status success';
+      showThanks(parent.trim(), children.map((child) => child.name));
     } catch (err) {
       statusBox.textContent = tr(
         'Something went wrong. Please try again, or reach us directly on WhatsApp.',
