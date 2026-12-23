@@ -1505,3 +1505,25 @@ input[type="text"], input[type="email"], input[type="tel"], input[type="date"], 
 }
 .approach-beyond picture, .approach-beyond img, .approach-photo picture, .home-card picture { border-radius: var(--r-card); overflow: hidden; }
 .fee-policies-note { border-radius: var(--r-tag); }
+
+/* ---------- Dec 2026: After School clubs, schedule and registration ---------- */
+.club-lead { max-width: 760px; margin-bottom: 28px; }
+.club-info { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; margin-bottom: 32px; }
+.club-table { width: 100%; border-collapse: collapse; align-self: start; }
+.club-table caption { text-align: left; font-weight: 600; font-size: 1.1rem; color: var(--maroon); padding-bottom: 10px; }
+.club-table th, .club-table td { text-align: left; vertical-align: top; padding: 12px 12px 12px 0; border-top: 1px solid var(--line); }
+.club-table th { font-weight: 600; width: 42%; }
+.club-agree { display: flex; gap: 12px; align-items: flex-start; margin-top: 24px; }
+.club-agree input { width: 22px; height: 22px; flex: none; margin-top: 2px; accent-color: var(--maroon); }
+.club-agree label { line-height: 1.5; }
+@media (max-width: 860px) { .club-info { grid-template-columns: 1fr; } }
+#clubForm [hidden] { display: none; }
+#clubForm .field, #clubForm .child-block .form-grid { min-width: 0; }
+#clubForm .field input:not([type="checkbox"]), #clubForm .field select, #clubForm .field textarea { width: 100%; min-width: 0; }
+#clubForm .order-heading:not(:first-of-type) { margin-top: 36px; }
+#clubForm [data-field="swimOk"], #clubForm [data-field="hennaOk"] { flex-flow: row-reverse wrap; justify-content: flex-end; align-items: flex-start; gap: 6px 12px; }
+#clubForm [data-field="swimOk"] label, #clubForm [data-field="hennaOk"] label { flex: 1; line-height: 1.5; }
+#clubForm [data-field] input[type="checkbox"] { width: 22px; height: 22px; min-height: 0; padding: 0; flex: none; accent-color: var(--maroon); }
+#clubForm [data-field] .field-error { order: -1; flex-basis: 100%; }
+#clubForm .field:not([data-field="swimOk"]):not([data-field="hennaOk"]) .field-error { order: 0; }
+@media (max-width: 560px) { #clubForm { padding: 24px 18px; } #clubForm .child-block { padding: 18px 14px; } .club-table th { width: 38%; } }
