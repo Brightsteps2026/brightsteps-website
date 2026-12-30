@@ -1019,3 +1019,355 @@ if (orderForm && orderItemsEl) {
     }
   });
 }
+
+/* ---------- After School clubs registration ---------- */
+// Registrations go to the same Formspree inbox as the contact form, with a clear subject line.
+const CLUB_FORM_ENDPOINT = CONTACT_FORM_ENDPOINT;
+// Google Apps Script web app that adds each child to the clubs spreadsheet.
+// Code and setup: clubs-sheet-setup.md. Leave empty to send by email only.
+const CLUB_SHEET_ENDPOINT = '';
+// [value sent to the school, French label]
+const CLUBS = [
+  ['Theatre', 'Théâtre'], ['Public Speaking', 'Prise de parole'], ['Swimming', 'Natation'],
+  ["Kids' Entrepreneurs", 'Jeunes entrepreneurs'], ['African Music', 'Musique africaine'],
+  ['Debate', 'Débat'], ['Reading Club', 'Club de lecture'], ['Henna Design', 'Henné'],
+  ['Beading', 'Perlage'], ['Baking', 'Pâtisserie'], ['Chess', 'Échecs'],
+  ['Contemporary Dance', 'Danse contemporaine'], ['Robotics', 'Robotique'],
+  ['Crochet', 'Crochet'], ['Pottery', 'Poterie'],
+];
+const clubForm = document.getElementById('clubForm');
+const clubChildrenEl = document.getElementById('clubChildren');
+const tr = (en, fr) => (isFrench ? fr : en);
+let clubChildCount = 0;
+let clubSubmitting = false;
+
+function clubChoices(block) {
+  return [1, 2, 3].map((i) => block.querySelector(`[data-role="choice${i}"]`).value).filter(Boolean);
+}
+
+function validateTicked(input) {
+  setFieldError(input, input.checked ? '' : tr('Please tick this box to continue.', 'Veuillez cocher cette case pour continuer.'));
+  return input.checked;
+}
+
+function addClubChild() {
+  clubChildCount += 1;
+  const n = clubChildCount;
+  const choose = tr('Choose', 'Choisir');
+  const clubOptions = CLUBS.map(([en, fr]) => `<option value="${en}">${tr(en, fr)}</option>`).join('');
+  const wrap = (role, label, control, full) => `
+        <div class="field${full ? ' full' : ''}" data-field="${role}">
+          <label for="c_${role}_${n}">${label}</label>
+          ${control(`id="c_${role}_${n}" data-role="${role}" aria-describedby="c_${role}_${n}-error"`)}
+          <span class="field-error" id="c_${role}_${n}-error" role="alert"></span>
+        </div>`;
+  const text = (max) => (a) => `<input type="text" ${a} maxlength="${max}" autocomplete="off" />`;
+  const pick = (first, opts) => (a) => `<select ${a}><option value="">${first}</option>${opts}</select>`;
+  const none = tr('No other choice', 'Pas d\'autre choix');
+  const block = document.createElement('div');
+  block.className = 'child-block';
+  block.innerHTML = `
+    <fieldset>
+      <legend class="child-block-label"></legend>
+      <div class="form-grid">
+        ${wrap('name', tr("Child's full name", "Nom et prénom de l'enfant"), text(100))}
+        ${wrap('age', tr('Age', 'Âge'), (a) => `<input type="number" ${a} min="2" max="18" inputmode="numeric" />`)}
+        ${wrap('student', tr('BrightSteps student?', 'Élève à BrightSteps ?'), pick(choose, `<option value="Yes">${tr('Yes', 'Oui')}</option><option value="No">${tr('No, another school', 'Non, une autre école')}</option>`))}
+        ${wrap('grade', tr('Grade or class', 'Classe'), text(40))}
+        ${wrap('school', tr('Current school', 'École actuelle'), text(100), true)}
+        ${wrap('choice1', tr('First choice', 'Premier choix'), pick(choose, clubOptions))}
+        ${wrap('choice2', tr('Second choice, optional', 'Deuxième choix, facultatif'), pick(none, clubOptions))}
+        ${wrap('choice3', tr('Third choice, optional', 'Troisième choix, facultatif'), pick(none, clubOptions))}
+        ${wrap('count', tr('How many clubs would you like?', 'Combien de clubs souhaitez-vous ?'), (a) => `<select ${a}><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>`)}
+        ${wrap('swim', tr('Swimming only: can your child swim?', 'Natation uniquement : votre enfant sait-il nager ?'), pick(choose, `<option value="Not at all">${tr('Not at all', 'Pas du tout')}</option><option value="A little">${tr('A little', 'Un peu')}</option><option value="Yes, well">${tr('Yes, well', 'Oui, bien')}</option>`), true)}
+        ${wrap('swimOk', tr('I allow my child to take part in supervised swimming sessions.', "J'autorise mon enfant à participer aux séances de natation encadrées."), (a) => `<input type="checkbox" ${a} />`, true)}
+        ${wrap('hennaOk', tr('I allow henna to be applied to my child\'s skin during the club.', "J'autorise l'application de henné sur la peau de mon enfant pendant le club."), (a) => `<input type="checkbox" ${a} />`, true)}
+        ${wrap('medical', tr('Allergies or medical needs. Write "None" if none', 'Allergies ou besoins médicaux. Écrivez « Aucun » si rien'), text(500), true)}
+      </div>
+    </fieldset>`;
+  const schoolField = block.querySelector('[data-field="school"]');
+  schoolField.hidden = true;
+  block.querySelector('[data-role="student"]').addEventListener('change', (e) => {
+    schoolField.hidden = e.target.value !== 'No';
+  });
+  const showClubQuestions = () => {
+    const chosen = clubChoices(block);
+    block.querySelector('[data-field="swim"]').hidden = !chosen.includes('Swimming');
+    block.querySelector('[data-field="swimOk"]').hidden = !chosen.includes('Swimming');
+    block.querySelector('[data-field="hennaOk"]').hidden = !chosen.includes('Henna Design');
+  };
+  block.querySelectorAll('[data-role^="choice"]').forEach((el) => el.addEventListener('change', showClubQuestions));
+  showClubQuestions();
+  if (clubChildrenEl.children.length) {
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'child-block-remove';
+    remove.textContent = tr('Remove', 'Supprimer');
+    remove.addEventListener('click', () => {
+      block.remove();
+      renumberClubChildren();
+      document.getElementById('addClubChild').focus();
+    });
+    block.appendChild(remove);
+  }
+  clubChildrenEl.appendChild(block);
+  renumberClubChildren();
+  return block;
+}
+
+function renumberClubChildren() {
+  clubChildrenEl.querySelectorAll('.child-block').forEach((block, i) => {
+    block.querySelector('.child-block-label').textContent = `${tr('Child', 'Enfant')} ${i + 1}`;
+  });
+}
+
+function validateClubChoices(block) {
+  const picks = [1, 2, 3].map((i) => block.querySelector(`[data-role="choice${i}"]`));
+  const count = block.querySelector('[data-role="count"]');
+  const seen = new Set();
+  const checks = picks.map((input, i) => ({
+    input,
+    run: () => {
+      let message = '';
+      if (i === 0) seen.clear();
+      if (i === 0 && !input.value) message = validationText.select;
+      else if (input.value && seen.has(input.value)) message = tr('Please choose a different club.', 'Veuillez choisir un autre club.');
+      if (input.value) seen.add(input.value);
+      setFieldError(input, message);
+      return !message;
+    },
+  }));
+  checks.push({
+    input: count,
+    run: () => {
+      const chosen = new Set(picks.map((p) => p.value).filter(Boolean)).size;
+      const message = chosen && Number(count.value) > chosen
+        ? tr('Please choose at least this many clubs above.', 'Veuillez choisir au moins ce nombre de clubs ci-dessus.') : '';
+      setFieldError(count, message);
+      return !message;
+    },
+  });
+  return checks;
+}
+
+if (clubForm && clubChildrenEl) {
+  const statusBox = document.getElementById('clubFormStatus');
+  const submit = document.getElementById('clubSubmitBtn');
+  const submitLabel = submit.textContent;
+  // After sending, the form is replaced by a clear thank you message.
+  const thanks = document.createElement('div');
+  thanks.className = 'enroll-wrap club-thanks';
+  thanks.tabIndex = -1;
+  thanks.setAttribute('role', 'status');
+  thanks.hidden = true;
+  clubForm.after(thanks);
+  const intro = [...clubForm.parentElement.children].filter((el) => el !== clubForm && el !== thanks);
+  const showThanks = (parentName, childNames) => {
+    thanks.innerHTML = `
+      <span class="club-thanks-mark" aria-hidden="true">✓</span>
+      <h2></h2>
+      <p class="club-thanks-lead"></p>
+      <h3>${tr('What happens next', 'Et maintenant ?')}</h3>
+      <ol>
+        <li>${tr('We will contact you by phone, WhatsApp or email to confirm the club, the day and the fee.', 'Nous vous contacterons par téléphone, WhatsApp ou e-mail pour confirmer le club, le jour et le montant.')}</li>
+        <li>${tr('Please wait for our confirmation before you pay.', 'Merci d\'attendre notre confirmation avant de payer.')}</li>
+        <li>${tr('Clubs resume Monday, January 11.', 'Les clubs reprennent le lundi 11 janvier.')}</li>
+      </ol>
+      <p>${tr('Questions?', 'Des questions ?')} <a href="mailto:clubs@bischoolci.org">clubs@bischoolci.org</a>, WhatsApp <a href="https://wa.me/2250710110133">07 10 11 01 33</a></p>
+      <div class="club-thanks-actions">
+        <a class="btn btn-primary" href="${isFrench ? 'index-fr.html' : 'index.html'}">${tr('Discover our school', 'Découvrir notre école')}</a>
+        <button type="button" class="btn btn-ghost">${tr('Send another registration', 'Envoyer une autre inscription')}</button>
+      </div>`;
+    // Names are typed by the visitor, so they are added as plain text only.
+    thanks.querySelector('h2').textContent = parentName
+      ? tr(`Thank you, ${parentName}!`, `Merci, ${parentName} !`) : tr('Thank you!', 'Merci !');
+    const names = childNames.join(', ');
+    thanks.querySelector('.club-thanks-lead').textContent = names
+      ? tr(`We have received the registration for ${names}. Thank you for choosing BrightSteps Clubs.`, `Nous avons bien reçu l'inscription de ${names}. Merci d'avoir choisi les clubs BrightSteps.`)
+      : tr('We have received your registration.', 'Nous avons bien reçu votre inscription.');
+    thanks.querySelector('button').addEventListener('click', () => {
+      thanks.hidden = true;
+      clubForm.hidden = false;
+      intro.forEach((el) => { el.hidden = false; });
+      statusBox.textContent = '';
+      statusBox.className = 'form-status';
+      clubForm.elements.clubParentName.focus();
+    });
+    clubForm.hidden = true;
+    intro.forEach((el) => { el.hidden = true; });
+    thanks.hidden = false;
+    thanks.focus({ preventScroll: true });
+    thanks.scrollIntoView({ block: 'start' });
+  };
+  addClubChild();
+  document.getElementById('addClubChild').addEventListener('click', () => {
+    addClubChild().querySelector('[data-role="name"]').focus();
+  });
+
+  clubForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (clubSubmitting) return;
+    const f = clubForm.elements;
+    if (f.company.value.trim() || (Date.now() - formLoadedAt) / 1000 < MIN_SUBMIT_SECONDS) {
+      showThanks('', []);
+      return;
+    }
+
+    const blocks = [...clubChildrenEl.querySelectorAll('.child-block')];
+    const checks = [
+      { input: f.clubParentName, run: () => validateRequiredText(f.clubParentName) },
+      { input: f.clubPhone, run: () => validatePhoneField(f.clubPhone, true) },
+      { input: f.clubEmail, run: () => validateEmailField(f.clubEmail) },
+    ];
+    blocks.forEach((block) => {
+      const get = (role) => block.querySelector(`[data-role="${role}"]`);
+      checks.push(
+        { input: get('name'), run: () => validateRequiredText(get('name')) },
+        {
+          input: get('age'),
+          run: () => {
+            const age = Number(get('age').value);
+            const ok = Number.isInteger(age) && age >= 2 && age <= 18;
+            setFieldError(get('age'), ok ? '' : tr('Please enter an age from 2 to 18.', 'Veuillez saisir un âge de 2 à 18 ans.'));
+            return ok;
+          },
+        },
+        { input: get('student'), run: () => validateSelectField(get('student')) },
+        { input: get('grade'), run: () => validateRequiredText(get('grade'), { min: 1, max: 40 }) },
+      );
+      if (get('student').value === 'No') checks.push({ input: get('school'), run: () => validateRequiredText(get('school')) });
+      checks.push(...validateClubChoices(block));
+      const chosen = clubChoices(block);
+      if (chosen.includes('Swimming')) {
+        checks.push(
+          { input: get('swim'), run: () => validateSelectField(get('swim')) },
+          { input: get('swimOk'), run: () => validateTicked(get('swimOk')) },
+        );
+      }
+      if (chosen.includes('Henna Design')) checks.push({ input: get('hennaOk'), run: () => validateTicked(get('hennaOk')) });
+      checks.push({ input: get('medical'), run: () => validateRequiredText(get('medical'), { max: 500 }) });
+    });
+    checks.push(
+      { input: f.clubEmergencyName, run: () => validateRequiredText(f.clubEmergencyName) },
+      { input: f.clubEmergencyPhone, run: () => validatePhoneField(f.clubEmergencyPhone, true) },
+      { input: f.clubPickup, run: () => validateTextareaField(f.clubPickup, { max: 500, required: true }) },
+      { input: f.clubPhotos, run: () => validateSelectField(f.clubPhotos) },
+      { input: f.clubPayment, run: () => validateSelectField(f.clubPayment) },
+      { input: f.clubAgree, run: () => validateTicked(f.clubAgree) },
+    );
+    if (!runFormValidation(checks, statusBox)) return;
+
+    const parent = f.clubParentName.value;
+    const payload = {
+      _subject: `Club registration: ${parent}`,
+      _replyto: f.clubEmail.value,
+      form: 'After School clubs',
+      language: isFrench ? 'French' : 'English',
+      parent_name: parent,
+      phone: f.clubPhone.value,
+      email: f.clubEmail.value,
+      neighborhood: f.clubArea.value.trim() || null,
+    };
+    const children = [];
+    blocks.forEach((block, i) => {
+      const val = (role) => block.querySelector(`[data-role="${role}"]`).value.trim();
+      const chosen = clubChoices(block);
+      const swims = chosen.includes('Swimming');
+      const henna = chosen.includes('Henna Design');
+      children.push({
+        name: val('name'),
+        age: val('age'),
+        grade: val('grade'),
+        student: val('student'),
+        school: val('student') === 'No' ? val('school') : 'BrightSteps',
+        count: val('count'),
+        choice1: val('choice1'),
+        choice2: val('choice2'),
+        choice3: val('choice3'),
+        medical: val('medical'),
+        swim: swims ? val('swim') : '',
+        swimConsent: swims ? 'Yes' : '',
+        hennaConsent: henna ? 'Yes' : '',
+      });
+      const key = `child_${i + 1}`;
+      payload[`${key}_name`] = val('name');
+      payload[`${key}_age`] = val('age');
+      payload[`${key}_brightsteps_student`] = val('student');
+      payload[`${key}_grade`] = val('grade');
+      if (val('student') === 'No') payload[`${key}_current_school`] = val('school');
+      payload[`${key}_clubs_wanted`] = val('count');
+      payload[`${key}_choices`] = chosen.map((c, j) => `${j + 1}. ${c}`).join('\n');
+      if (swims) payload[`${key}_swimming`] = `Can swim: ${val('swim')}. Parent consent: yes`;
+      if (henna) payload[`${key}_henna`] = 'Parent consent: yes';
+      payload[`${key}_allergies_medical`] = val('medical');
+    });
+    Object.assign(payload, {
+      emergency_contact: `${f.clubEmergencyName.value}, ${f.clubEmergencyPhone.value}`,
+      authorized_pickup: f.clubPickup.value,
+      photo_permission: f.clubPhotos.value,
+      payment_method: f.clubPayment.value,
+      heard_about_us: f.clubHeard.value || null,
+      notes: f.clubNotes.value.trim() || null,
+    });
+
+    clubSubmitting = true;
+    submit.disabled = true;
+    submit.textContent = tr('Sending...', 'Envoi en cours...');
+    try {
+      // Spreadsheet first, so the email can say whether the row was saved.
+      let inSheet = false;
+      if (CLUB_SHEET_ENDPOINT) {
+        try {
+          const saved = await fetch(CLUB_SHEET_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              language: payload.language,
+              parent,
+              phone: payload.phone,
+              email: payload.email,
+              neighborhood: payload.neighborhood,
+              emergency: payload.emergency_contact,
+              pickup: payload.authorized_pickup,
+              photos: payload.photo_permission,
+              payment: payload.payment_method,
+              heard: payload.heard_about_us,
+              notes: payload.notes,
+              children,
+            }),
+          });
+          inSheet = (await saved.json()).ok === true;
+        } catch (err) {
+          inSheet = false;
+        }
+        payload.spreadsheet = inSheet ? 'Saved' : 'NOT SAVED: please add this registration by hand';
+      }
+      let emailed = false;
+      try {
+        const response = await fetch(CLUB_FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        emailed = response.ok;
+      } catch (err) {
+        emailed = false;
+      }
+      if (!inSheet && !emailed) throw new Error('Submission failed.');
+      clubForm.reset();
+      clubChildrenEl.innerHTML = '';
+      addClubChild();
+      showThanks(parent.trim(), children.map((child) => child.name));
+    } catch (err) {
+      statusBox.textContent = tr(
+        'Something went wrong. Please try again, or reach us directly on WhatsApp.',
+        "Une erreur s'est produite. Veuillez réessayer, ou contactez-nous directement sur WhatsApp.",
+      );
+      statusBox.className = 'form-status error';
+    } finally {
+      submit.disabled = false;
+      submit.textContent = submitLabel;
+      clubSubmitting = false;
+    }
+  });
+}

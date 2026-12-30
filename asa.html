@@ -31,8 +31,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="site.css?v=29" />
-<link rel="stylesheet" href="pages.css?v=20" />
+<link rel="stylesheet" href="site.css?v=31" />
+<link rel="stylesheet" href="pages.css?v=22" />
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -98,6 +98,38 @@
   <p class="eyebrow">School Life</p>
   <h1>After School Activities</h1>
   <p>Our After School Activities program offers students from Kindergarten through Grade 8 a variety of engaging, age appropriate activities designed to inspire curiosity, creativity, and personal growth beyond the classroom.</p>
+  </div>
+</section>
+
+<section class="section section-alt" id="clubs">
+  <div class="container">
+    <p class="eyebrow reveal">BrightSteps Clubs</p>
+    <h2 class="reveal">Clubs resume Monday, January 11</h2>
+    <p class="reveal club-lead">Each club meets one hour a week. Our clubs are open to all children, including those from other schools.</p>
+    <div class="club-info reveal">
+      <table class="club-table">
+        <caption>Weekly schedule</caption>
+        <tbody>
+        <tr><th scope="row">Monday</th><td>Theatre, Public Speaking</td></tr>
+        <tr><th scope="row">Tuesday</th><td>Swimming</td></tr>
+        <tr><th scope="row">Wednesday</th><td>Kids' Entrepreneurs, African Music</td></tr>
+        <tr><th scope="row">Thursday</th><td>Debate, Reading Club, Henna Design</td></tr>
+        <tr><th scope="row">Friday</th><td>Beading, Baking, Chess, Contemporary Dance</td></tr>
+        <tr><th scope="row">Saturday afternoon</th><td>Robotics</td></tr>
+        <tr><th scope="row">Day to be confirmed</th><td>Crochet, Pottery</td></tr>
+        </tbody>
+      </table>
+      <table class="club-table">
+        <caption>Fees</caption>
+        <tbody>
+        <tr><th scope="row">Clubs, BrightSteps students</th><td>15,000 FCFA per session</td></tr>
+        <tr><th scope="row">Clubs, children from other schools</th><td>18,000 FCFA per session</td></tr>
+        <tr><th scope="row">Swimming</th><td>20,000 FCFA per month</td></tr>
+        <tr><th scope="row">Robotics</th><td>30,000 FCFA per month, plus 25,000 FCFA once for the kit</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="reveal"><a class="btn btn-primary" href="#register">Register your child</a></p>
   </div>
 </section>
 
@@ -173,6 +205,98 @@
 
 
 </section>
+
+<section class="section section-alt" id="register">
+  <div class="container">
+    <p class="eyebrow reveal">Registration</p>
+    <h2 class="reveal">Register for a club</h2>
+    <p class="reveal club-lead">Rank up to three clubs for each child. A club opens when enough children sign up; if your first choice does not open, we offer the next one. Please do not pay yet. We will contact you to confirm your child's place and the fee.</p>
+    <form class="enroll-wrap reveal order-form" id="clubForm" novalidate>
+      <div class="hp-field" aria-hidden="true">
+        <label for="clubCompany">Leave this field empty</label>
+        <input type="text" id="clubCompany" name="company" tabindex="-1" autocomplete="off" />
+      </div>
+      <input type="hidden" name="loaded_at" value="" />
+      <h3 class="order-heading">Parent or guardian</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label for="clubParentName">Full name</label>
+          <input type="text" id="clubParentName" name="clubParentName" aria-describedby="clubParentName-error" autocomplete="name" required maxlength="100" />
+          <span class="field-error" id="clubParentName-error" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="clubPhone">Phone or WhatsApp number</label>
+          <input type="tel" id="clubPhone" name="clubPhone" aria-describedby="clubPhone-error" autocomplete="tel" placeholder="+225 01 23 45 67 89" required maxlength="20" />
+          <span class="field-error" id="clubPhone-error" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="clubEmail">Email address</label>
+          <input type="email" id="clubEmail" name="clubEmail" aria-describedby="clubEmail-error" autocomplete="email" required maxlength="254" />
+          <span class="field-error" id="clubEmail-error" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="clubArea">Neighborhood, optional</label>
+          <input type="text" id="clubArea" name="clubArea" aria-describedby="clubArea-error" maxlength="100" />
+          <span class="field-error" id="clubArea-error" role="alert"></span>
+        </div>
+      </div>
+      <h3 class="order-heading">Your children</h3>
+      <div id="clubChildren"></div>
+      <div class="order-actions">
+        <button type="button" class="btn btn-ghost" id="addClubChild">+ Add another child</button>
+      </div>
+      <h3 class="order-heading">Safety and pick up</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label for="clubEmergencyName">Emergency contact, other than you</label>
+          <input type="text" id="clubEmergencyName" name="clubEmergencyName" aria-describedby="clubEmergencyName-error" required maxlength="100" />
+          <span class="field-error" id="clubEmergencyName-error" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="clubEmergencyPhone">Emergency contact phone</label>
+          <input type="tel" id="clubEmergencyPhone" name="clubEmergencyPhone" aria-describedby="clubEmergencyPhone-error" required maxlength="20" />
+          <span class="field-error" id="clubEmergencyPhone-error" role="alert"></span>
+        </div>
+        <div class="field full">
+          <label for="clubPickup">Who may pick up your child? Names and phone numbers</label>
+          <textarea id="clubPickup" name="clubPickup" rows="2" maxlength="500" aria-describedby="clubPickup-error" required></textarea>
+          <span class="field-error" id="clubPickup-error" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="clubPhotos">May we take photos of your child during club activities for school use?</label>
+          <select id="clubPhotos" name="clubPhotos" aria-describedby="clubPhotos-error"><option value="">Choose</option><option value="Yes">Yes</option><option value="No">No</option></select>
+          <span class="field-error" id="clubPhotos-error" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="clubPayment">How will you pay?</label>
+          <select id="clubPayment" name="clubPayment" aria-describedby="clubPayment-error"><option value="">Choose</option><option value="Orange Money">Orange Money</option><option value="Wave">Wave</option><option value="Cash">Cash</option></select>
+          <span class="field-error" id="clubPayment-error" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="clubHeard">How did you hear about our clubs? Optional</label>
+          <select id="clubHeard" name="clubHeard" aria-describedby="clubHeard-error"><option value="">Choose</option><option value="BrightSteps family">We are a BrightSteps family</option><option value="Social media">Facebook, Instagram or TikTok</option><option value="WhatsApp">WhatsApp</option><option value="Friend or family">Friend or family</option><option value="Other">Other</option></select>
+          <span class="field-error" id="clubHeard-error" role="alert"></span>
+        </div>
+        <div class="field full">
+          <label for="clubNotes">Questions or notes, optional</label>
+          <textarea id="clubNotes" name="clubNotes" rows="2" maxlength="500" aria-describedby="clubNotes-error"></textarea>
+          <span class="field-error" id="clubNotes-error" role="alert"></span>
+        </div>
+      </div>
+      <div class="club-agree">
+        <input type="checkbox" id="clubAgree" name="clubAgree" required aria-describedby="clubAgree-error" />
+        <label for="clubAgree">I am the parent or guardian, the information is correct, and I understand that my child has a place only once BrightSteps confirms it.</label>
+      </div>
+      <span class="field-error" id="clubAgree-error" role="alert"></span>
+      <div class="form-footer">
+        <button type="submit" class="btn btn-primary" id="clubSubmitBtn">Send registration</button>
+        <span class="form-status" id="clubFormStatus" role="status" aria-live="polite"></span>
+      </div>
+      <p class="form-privacy-note">We use this information only to organize the clubs and keep your child safe. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+      <p class="form-privacy-note">Questions: <a href="mailto:clubs@bischoolci.org">clubs@bischoolci.org</a>, WhatsApp <a href="https://wa.me/2250710110133">07 10 11 01 33</a></p>
+    </form>
+  </div>
+</section>
 </main>
 
 <footer class="site-footer" id="contact">
@@ -216,7 +340,7 @@
   <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.02 3C9.4 3 4 8.37 4 14.98c0 2.36.68 4.55 1.86 6.42L4 29l7.8-1.82a12.9 12.9 0 0 0 4.22.7h.01c6.62 0 12.02-5.37 12.02-11.98C28.05 8.37 22.65 3 16.02 3zm0 21.86h-.01a10.8 10.8 0 0 1-3.7-.66l-.53-.2-4.63 1.08 1.1-4.5-.34-.55a9.86 9.86 0 0 1-1.51-5.05c0-5.47 4.46-9.92 9.94-9.92 5.47 0 9.92 4.45 9.92 9.92 0 5.47-4.45 9.88-9.94 9.88zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47a8.9 8.9 0 0 1-1.65-2.05c-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.6-.91-2.2-.24-.57-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.47 0 1.46 1.06 2.87 1.21 3.07.15.2 2.09 3.2 5.07 4.48.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
   <span class="whatsapp-bubble-label">Chat with us</span>
 </a>
-<script src="script.js?v=7"></script>
+<script src="script.js?v=9"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
